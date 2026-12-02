@@ -1,23 +1,24 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "week": "2026-W48",
   "daily": [
-    "APP",
-    "CELH",
-    "CMG",
-    "CROX",
-    "DIS",
+    "APO",
+    "CME",
+    "ELF",
+    "LOW",
     "LYV",
-    "META",
-    "RIOT",
-    "TSLA"
+    "SBUX"
   ],
   "weekly": [
     "APP",
+    "CME",
     "CROX",
     "DIS",
+    "LOW",
+    "LYV",
     "ROKU",
     "S",
+    "SBUX",
     "TSLA"
   ]
 }
