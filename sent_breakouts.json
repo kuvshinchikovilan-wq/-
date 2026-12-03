@@ -1,19 +1,13 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "week": "2026-W48",
   "daily": [
-    "AMGN",
-    "APO",
-    "CME",
-    "ELF",
-    "LOW",
-    "LYV",
-    "PWR",
-    "REGN",
-    "RIOT",
-    "SBUX",
-    "VKTX",
-    "XBI"
+    "IBM",
+    "NET",
+    "OKTA",
+    "PANW",
+    "S",
+    "ZS"
   ],
   "weekly": [
     "AMGN",
@@ -21,12 +15,16 @@
     "CME",
     "CROX",
     "DIS",
+    "IBM",
     "LOW",
     "LYV",
+    "OKTA",
+    "PANW",
     "REGN",
     "ROKU",
     "S",
     "SBUX",
-    "TSLA"
+    "TSLA",
+    "ZS"
   ]
 }
