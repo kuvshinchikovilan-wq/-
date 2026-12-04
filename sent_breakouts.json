@@ -1,24 +1,20 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "week": "2026-W48",
   "daily": [
-    "CRWD",
-    "ELF",
-    "IBM",
-    "NET",
-    "NOC",
-    "NXPI",
-    "OKTA",
-    "PANW",
-    "PWR",
+    "COST",
+    "FTNT",
+    "HD",
+    "LOW",
     "S",
-    "VKTX",
-    "ZS"
+    "TGT"
   ],
   "weekly": [
     "AMGN",
     "APP",
     "CME",
+    "CMG",
+    "COST",
     "CROX",
     "DIS",
     "ELF",
@@ -33,6 +29,8 @@
     "ROKU",
     "S",
     "SBUX",
+    "SPOT",
+    "TGT",
     "TSLA",
     "ZS"
   ]
