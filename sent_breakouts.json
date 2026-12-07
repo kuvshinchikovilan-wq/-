@@ -1,39 +1,18 @@
 {
-  "date": "2026-12-04",
-  "week": "2026-W48",
+  "date": "2026-12-07",
+  "week": "2026-W49",
   "daily": [
-    "BNTX",
-    "COST",
-    "FTNT",
-    "HD",
-    "LOW",
-    "REGN",
+    "CELH",
+    "CSCO",
+    "DIS",
+    "MCD",
     "S",
-    "TGT"
+    "SPOT"
   ],
   "weekly": [
-    "AMGN",
-    "APP",
-    "CME",
-    "CMG",
-    "COST",
-    "CROX",
     "DIS",
-    "ELF",
-    "IBM",
-    "LOW",
-    "LYV",
-    "NET",
-    "NXPI",
-    "OKTA",
-    "PANW",
-    "REGN",
-    "ROKU",
+    "MCD",
     "S",
-    "SBUX",
-    "SPOT",
-    "TGT",
-    "TSLA",
-    "ZS"
+    "SPOT"
   ]
 }
