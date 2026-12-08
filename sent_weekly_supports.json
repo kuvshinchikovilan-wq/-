@@ -6,7 +6,9 @@
     "ANET",
     "AVGO",
     "BLK",
+    "CVX",
     "DE",
+    "GE",
     "JPM",
     "META",
     "MPWR",
@@ -14,7 +16,10 @@
     "MSFT",
     "NU",
     "PLTR",
+    "RTX",
     "SHOP",
-    "TXN"
+    "SPY",
+    "TXN",
+    "XOM"
   ]
 }
