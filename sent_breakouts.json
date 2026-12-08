@@ -1,18 +1,15 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "week": "2026-W49",
   "daily": [
-    "CELH",
     "CSCO",
-    "DIS",
-    "MCD",
-    "REGN",
-    "S",
-    "SPOT"
+    "META",
+    "S"
   ],
   "weekly": [
     "DIS",
     "MCD",
+    "RBLX",
     "REGN",
     "S",
     "SPOT"
