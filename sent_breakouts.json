@@ -1,15 +1,12 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "week": "2026-W49",
   "daily": [
-    "CMG",
-    "CSCO",
-    "GE",
-    "IBM",
-    "ICE",
-    "LYV",
+    "APP",
+    "META",
     "PLTR",
-    "SPOT"
+    "RBLX",
+    "U"
   ],
   "weekly": [
     "CMG",
@@ -23,6 +20,7 @@
     "RBLX",
     "REGN",
     "S",
-    "SPOT"
+    "SPOT",
+    "U"
   ]
 }
