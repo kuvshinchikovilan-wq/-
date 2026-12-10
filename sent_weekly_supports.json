@@ -8,6 +8,8 @@
     "AVGO",
     "AXP",
     "BLK",
+    "CEG",
+    "CRWD",
     "CVX",
     "DE",
     "DIA",
@@ -25,6 +27,8 @@
     "SHOP",
     "SPY",
     "TXN",
+    "URI",
+    "XLF",
     "XOM"
   ]
 }
