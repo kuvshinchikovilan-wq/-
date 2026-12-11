@@ -1,15 +1,9 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "week": "2026-W49",
-  "daily": [
-    "APP",
-    "META",
-    "PLTR",
-    "RBLX",
-    "U",
-    "VKTX"
-  ],
+  "daily": [],
   "weekly": [
+    "APP",
     "CMG",
     "CSCO",
     "DIS",
