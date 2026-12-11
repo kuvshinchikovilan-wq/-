@@ -1,11 +1,17 @@
 {
   "date": "2026-12-11",
   "week": "2026-W49",
-  "daily": [],
+  "daily": [
+    "GE",
+    "LYV",
+    "META",
+    "RBLX"
+  ],
   "weekly": [
     "APP",
     "CMG",
     "CSCO",
+    "CVNA",
     "DIS",
     "IBM",
     "ICE",
