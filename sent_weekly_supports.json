@@ -2,6 +2,8 @@
   "week": "2026-W50",
   "sent": [
     "AAPL",
+    "ABBV",
+    "ABNB",
     "AMZN",
     "ANET",
     "APP",
@@ -17,9 +19,12 @@
     "NXPI",
     "PLTR",
     "RTX",
+    "SBUX",
     "SPGI",
     "TSLA",
     "TXN",
-    "VRTX"
+    "VRTX",
+    "WMT",
+    "XOM"
   ]
 }
