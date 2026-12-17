@@ -15,6 +15,7 @@
     "DE",
     "DIA",
     "GE",
+    "IGV",
     "IWM",
     "LMT",
     "MPWR",
@@ -30,6 +31,10 @@
     "TXN",
     "VRTX",
     "WMT",
+    "XLE",
+    "XLF",
+    "XLI",
+    "XLV",
     "XOM"
   ]
 }
