@@ -1,7 +1,9 @@
 import hashlib
+import html
 import json
 import os
 import re
+import sys
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -125,6 +127,22 @@ RSS_FEEDS = [
     ),
 ]
 
+# פידים של האתרים עצמם. הם כוללים תקציר לכל כתבה, ומהם מגיע הפירוט בפוסט.
+SUMMARY_FEEDS = [
+    "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+    "https://www.cnbc.com/id/10000664/device/rss/rss.html",
+    "https://feeds.bloomberg.com/markets/news.rss",
+    "https://feeds.bloomberg.com/economics/news.rss",
+    "https://feeds.bloomberg.com/technology/news.rss",
+    "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+    "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "https://www.theguardian.com/business/rss",
+    "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+    "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml",
+]
+
 SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררני מאוד.
 תקבל רשימה ממוספרת של כותרות חדשותיות מהשעות האחרונות, וכן רשימת אירועים שכבר פורסמו לאחרונה.
 
@@ -189,6 +207,7 @@ WRITER_PROMPT = """אתה אנליסט מאקרו ושווקים בכיר שכו
 
 תובנות:
 - הסבר את המנגנון: מה גורם למה, דרך איזה ערוץ (ריבית, תשואות, מטבע, רווחיות, ביקוש) ועל מי זה משפיע.
+- אם המידע שקיבלת אומר זאת, ציין אם האירוע היה צפוי או הפתיע, מה כבר תומחר ואיך השוק הגיב. אם זה לא ידוע, אל תנחש.
 - ציין סקטורים, נכסים או חברות שחשופים לאירוע, ולאיזה כיוון.
 - כלול לפחות תובנה אחת לא מובנת מאליה, או תרחיש נגדי: מה יכול להפוך את המסקנה.
 - בלי קלישאות כמו "המשקיעים יעקבו מקרוב" או "עלול להגביר את התנודתיות", אלא אם מוסבר בדיוק למה.
@@ -358,6 +377,11 @@ def parse_llm_items(raw_text):
     return [i for i in items if isinstance(i, dict)]
 
 
+STUCK_MODELS = set()
+RUN_STARTED = time.monotonic()
+RESEARCH_BUDGET_SEC = 240  # אחרי זמן כזה לא מתחילים עוד חיפושים, ומה שנשאר נכתב מהכותרות
+
+
 def models_in_order():
     """המודל הראשי ואחריו מודלי הגיבוי."""
     api_url = os.environ["LLM_API_URL"].strip()
@@ -366,7 +390,9 @@ def models_in_order():
     if not fallback_raw and GOOGLE_HOST in api_url:
         fallback_raw = GOOGLE_FALLBACK_MODELS
     fallback_models = [m.strip() for m in fallback_raw.split(",") if m.strip()]
-    return [primary_model] + [m for m in fallback_models if m != primary_model]
+    ordered = [primary_model] + [m for m in fallback_models if m != primary_model]
+    # מודל שנתקע כבר בהרצה הזו עובר לסוף התור
+    return sorted(ordered, key=lambda m: m in STUCK_MODELS)
 
 
 def evaluate_headlines(articles, sent_headlines):
@@ -433,7 +459,8 @@ def call_llm(system_prompt, user_msg, parse):
                 requests.exceptions.ConnectionError,
             ) as e:
                 had_temporary_error = True
-                print(f"Network/timeout error on '{model}': {e}")
+                STUCK_MODELS.add(model)
+                print(f"Network/timeout error on '{model}': {type(e).__name__}")
                 if m_idx < len(models_to_try) - 1:
                     print("Switching to fallback model...")
                     break  # מודל תקוע: עוברים מיד לגיבוי
@@ -455,14 +482,16 @@ def call_llm(system_prompt, user_msg, parse):
             )
             if resp.status_code in RETRYABLE_STATUS_CODES:
                 had_temporary_error = True
+                if m_idx < len(models_to_try) - 1:
+                    STUCK_MODELS.add(model)
+                    print("Switching to fallback model...")
+                    break
                 if attempt < max_attempts:
                     wait_sec = 20 if resp.status_code == 429 else 12
                     print(
                         f"Temporary error ({resp.status_code}), retrying in {wait_sec}s..."
                     )
                     time.sleep(wait_sec)
-                elif m_idx < len(models_to_try) - 1:
-                    print("Switching to fallback model...")
                 continue
 
             # שגיאה קבועה (למשל מודל שהוסר): אין טעם לנסות שוב, עוברים למודל הבא
@@ -522,6 +551,48 @@ def parse_post(raw_text):
     return data
 
 
+_summaries = None
+
+
+def load_summaries():
+    """טוען פעם אחת בהרצה את תקצירי הכתבות מכל הפידים."""
+    global _summaries
+    if _summaries is not None:
+        return _summaries
+    _summaries = []
+    now_utc = datetime.now(timezone.utc)
+    for url in SUMMARY_FEEDS:
+        host = urlparse(url).hostname
+        try:
+            resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+            resp.raise_for_status()
+            count = 0
+            for item in ET.fromstring(resp.content).findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                text = html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description") or ""))
+                text = re.sub(r"\s+", " ", text).strip()
+                age = now_utc - parse_pub_date(item.findtext("pubDate"))
+                if title and text and age.total_seconds() < 36 * 3600:
+                    _summaries.append((title, text[:1200], host))
+                    count += 1
+            print(f"Summaries from {host}: {count}")
+        except Exception as e:
+            print(f"Summaries unavailable from {host}: {type(e).__name__}")
+    return _summaries
+
+
+def related_summaries(article, limit=8):
+    tokens = title_tokens(article["title"])
+    scored = []
+    for title, text, host in load_summaries():
+        in_title = len(title_tokens(title) & tokens)
+        overlap = len(title_tokens(f"{title} {text}") & tokens)
+        if in_title >= 1 and overlap >= 3:
+            scored.append((in_title + overlap, f"{title} | {host}\n  {text}"))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return list(dict.fromkeys(t for _, t in scored))[:limit]
+
+
 def related_headlines(article, limit=12):
     """כותרות של אתרים מאושרים אחרים על אותו אירוע."""
     tokens = title_tokens(article["title"])
@@ -540,11 +611,18 @@ def related_headlines(article, limit=12):
     return [f"{i['title']} | {i['source']}" for i in related[:limit]]
 
 
+search_blocked = False
+
+
 def write_with_google_search(user_msg):
     """כתיבה עם חיפוש Google. מחזיר (פוסט, מקורות) או None אם לא זמין."""
-    if GOOGLE_HOST not in os.environ["LLM_API_URL"]:
+    global search_blocked
+    if search_blocked or GOOGLE_HOST not in os.environ["LLM_API_URL"]:
         return None
     for model in models_in_order():
+        if time.monotonic() - RUN_STARTED > RESEARCH_BUDGET_SEC:
+            print("Research time budget used up.")
+            return None
         name = model.removeprefix("models/")
         print("Researching the story with Google Search...")
         try:
@@ -558,10 +636,14 @@ def write_with_google_search(user_msg):
                     }]}],
                     "tools": [{"google_search": {}}],
                 },
-                timeout=120,
+                timeout=75,
             )
             if not resp.ok:
-                print(f"Google Search writing failed: HTTP {resp.status_code} {resp.text[:400]}")
+                print(f"Google Search writing failed: HTTP {resp.status_code}")
+                if resp.status_code == 429:  # דורש חשבון Gemini בתשלום
+                    print("Google Search is not available on this Gemini plan - skipping it.")
+                    search_blocked = True
+                    return None
                 continue
             cand = resp.json()["candidates"][0]
             text = "".join(
@@ -580,21 +662,29 @@ def write_with_google_search(user_msg):
             return post, sources
         except (requests.exceptions.RequestException, ValueError, KeyError,
                 IndexError, TypeError, AttributeError) as e:
-            print(f"Google Search writing failed: {type(e).__name__}")
+            if isinstance(e, requests.exceptions.RequestException):
+                STUCK_MODELS.add(model)
+            print(f"Google Search writing failed: {type(e).__name__}: {str(e)[:150]}")
     return None
 
 
 def write_full_post(data, article):
     """מרחיב ידיעה שנבחרה לפוסט מלא. מחזיר None אם התברר שלא כדאי לפרסם."""
     related = related_headlines(article)
+    summaries = related_summaries(article)
     user_msg = (
         f"התאריך היום: {datetime.now(timezone.utc):%Y-%m-%d}\n"
         f"הידיעה: {article['title']} | {article['source']} | "
         f"פורסמה {article['pub_dt']:%Y-%m-%d %H:%M} UTC\n"
         "כותרות נוספות שאולי קשורות (התעלם ממה שלא שייך לאותו אירוע):\n"
         + ("\n".join(f"- {h}" for h in related) or "אין")
+        + "\n\nתקצירי כתבות שאולי קשורים (התעלם ממה שלא שייך לאותו אירוע):\n"
+        + ("\n".join(f"- {t}" for t in summaries) or "אין")
     )
-    print(f"Writing full post ({len(related)} related headlines)...")
+    print(
+        f"Writing full post ({len(related)} related headlines, "
+        f"{len(summaries)} article summaries)..."
+    )
     found = write_with_google_search(user_msg)
     if found:
         post, sources = found
@@ -705,6 +795,8 @@ def send_whatsapp(wa_text):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)  # היומן מתעדכן בזמן אמת
     if DRY_RUN:
         print("=== TEST RUN: nothing is sent or saved ===")
     cache = {"seen_ids": [], "sent_headlines": []} if DRY_RUN else load_cache()
