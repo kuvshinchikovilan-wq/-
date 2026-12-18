@@ -44,6 +44,9 @@ TRUSTED_DOMAINS |= {
     if d.strip()
 }
 
+# מודלי גיבוי של Google, אם לא הוגדר LLM_FALLBACK_MODELS
+GOOGLE_FALLBACK_MODELS = "gemini-3.6-flash,gemini-3.5-flash-lite"
+
 # צבע הפס בצד בדיסקורד (שדה הקטגוריה לא מוצג כטקסט בפוסט)
 CATEGORY_COLORS = {
     "smart_money": 0xF1C40F,   # זהב - כסף חכם ודמויות מפתח
@@ -68,58 +71,52 @@ def build_google_news_url(query):
     )
 
 
+# גוגל מתעלם מסוף החיפוש כשיש בו יותר מכ-32 מילים, ולכן החיפושים קצרים
+# והגבלת הזמן (when:12h) נמצאת בהתחלה.
 RSS_FEEDS = [
-    # 1. כסף חכם ודמויות מפתח
+    # כסף חכם
     build_google_news_url(
-        '("Michael Burry" OR "Stanley Druckenmiller" OR "Bill Ackman" OR "Berkshire Hathaway" '
-        'OR "Warren Buffett" OR "David Tepper" OR "Howard Marks" OR "Ray Dalio" '
-        'OR "Jamie Dimon" OR "Larry Fink" OR "Ken Griffin" OR "Steve Cohen" '
-        'OR "Cathie Wood" OR "Jensen Huang" OR "Elon Musk") '
-        '(short OR long OR stake OR 13F OR 13D OR activist OR buys OR sells OR warns OR letter OR bet OR insider) when:12h'
+        'when:12h ("Michael Burry" OR "Bill Ackman" OR "Warren Buffett" OR "Berkshire Hathaway" OR "Stanley Druckenmiller" OR "David Tepper" OR "Ken Griffin" OR "Ray Dalio")'
     ),
-    # 2. ממשל ארה"ב, פוליטיקאים ומדיניות סחר
+    # דמויות מפתח
     build_google_news_url(
-        '(Trump OR "White House" OR "Scott Bessent" OR "Howard Lutnick" OR "Jamieson Greer" '
-        'OR "Senate Banking" OR Congress OR Treasury OR Commerce) '
-        '(NVIDIA OR "Jensen Huang" OR Apple OR TSMC OR China OR chip OR AI OR semiconductor '
-        'OR tariff OR crypto OR oil OR bank) '
-        '(backs OR defends OR endorses OR slams OR ban OR restrict OR exempt OR sanction '
-        'OR deal OR "executive order" OR hearing OR testimony OR talks) when:12h'
+        'when:12h ("Jamie Dimon" OR "Larry Fink" OR "Howard Marks" OR "Steve Cohen" OR "Cathie Wood" OR "Jensen Huang" OR "Elon Musk") (warns OR stake OR bet OR sells OR buys)'
     ),
-    # 3. בנקים מרכזיים ומאקרו גלובלי
+    # ממשל ארה"ב וסחר
     build_google_news_url(
-        '("Federal Reserve" OR "Kevin Warsh" OR FOMC OR "Bank of Japan" OR BOJ OR "Kazuo Ueda" '
-        'OR ECB OR "Christine Lagarde" OR "Pablo Hernandez de Cos" OR "Bank of England" '
-        'OR PBOC OR "Xi Jinping") '
-        '(rate OR hike OR cut OR yield OR inflation OR CPI OR payrolls OR liquidity '
-        'OR QT OR QE OR "balance sheet" OR intervention OR yen OR dollar OR stimulus) when:12h'
+        'when:12h (Trump OR "White House" OR Bessent OR Lutnick OR Greer OR Congress) (tariff OR chip OR semiconductor OR Nvidia OR China OR crypto OR oil OR sanctions OR bank)'
     ),
-    # 4. רגולציה, משפט, הגבלים עסקיים וקריפטו
+    # בנקים מרכזיים
     build_google_news_url(
-        '(SEC OR "Paul Atkins" OR CFTC OR DOJ OR FTC OR "European Commission") '
-        '(lawsuit OR probe OR investigation OR settlement OR fine OR approve OR reject '
-        'OR ban OR bill OR antitrust OR crypto OR Bitcoin OR ETF OR stablecoin OR merger OR bank) when:12h'
+        'when:12h ("Federal Reserve" OR Warsh OR FOMC OR "Bank of Japan" OR Ueda OR ECB OR Lagarde OR "Bank of England" OR PBOC) (rate OR inflation OR yield OR intervention OR stimulus)'
     ),
-    # 5. עסקאות ענק, שבבים, תחזיות ושרשרת אספקה
+    # רגולציה ומשפט
     build_google_news_url(
-        '(Micron OR Apple OR NVIDIA OR TSMC OR Broadcom OR AMD OR ASML '
-        'OR Microsoft OR Meta OR Amazon OR Google OR Oracle OR Intel OR Palantir) '
-        '("supply deal" OR billion OR acquisition OR merger OR buyout OR contract '
-        'OR capex OR guidance OR warning OR backlog OR foundry OR HBM OR memory OR "AI chips") when:12h'
+        'when:12h (SEC OR CFTC OR DOJ OR FTC OR "European Commission") (lawsuit OR probe OR settlement OR antitrust OR crypto OR ETF OR stablecoin OR merger)'
     ),
-    # 6. תשתיות פיזיות, דאטה סנטרים, אנרגיה וגיאופוליטיקה
+    # שבבים
     build_google_news_url(
-        '("data center" OR "semiconductor fab" OR "power grid" OR nuclear OR uranium '
-        'OR OPEC OR "Strait of Hormuz" OR Taiwan OR "crude oil" OR LNG OR copper OR gold) '
-        '(halted OR delayed OR cancelled OR pause OR shortage OR outage OR gigawatt '
-        'OR approval OR embargo OR strike OR "output cut" OR pipeline OR sanction) when:12h'
+        'when:12h (Micron OR Apple OR Nvidia OR TSMC OR Broadcom OR AMD OR ASML OR Intel) (billion OR acquisition OR contract OR guidance OR capex OR "AI chips")'
     ),
-    # 7. אשראי, חוב ריבוני ואירועי שוק חריגים
+    # ענקיות טכנולוגיה
     build_google_news_url(
-        '("credit crunch" OR "debt ceiling" OR "sovereign debt" OR "bond auction" '
-        'OR "yield spike" OR "bank failure" OR default OR bankruptcy OR "short report" '
-        'OR "short seller" OR "activist investor" OR "margin call" OR downgrade '
-        'OR "spin-off" OR IPO) when:12h'
+        'when:12h (Microsoft OR Meta OR Amazon OR Google OR Oracle OR Palantir OR OpenAI) (billion OR acquisition OR merger OR contract OR guidance OR capex)'
+    ),
+    # תשתיות ואנרגיה
+    build_google_news_url(
+        'when:12h ("data center" OR "power grid" OR nuclear OR uranium OR LNG OR copper) (halted OR delayed OR cancelled OR shortage OR outage OR gigawatt)'
+    ),
+    # נפט וגיאופוליטיקה
+    build_google_news_url(
+        'when:12h (OPEC OR "crude oil" OR Hormuz OR Taiwan OR gold) (embargo OR strike OR "output cut" OR sanctions OR blockade OR surge OR plunge)'
+    ),
+    # אשראי וחוב
+    build_google_news_url(
+        'when:12h (bankruptcy OR default OR "bank failure" OR "sovereign debt" OR "bond auction" OR "credit rating" OR "debt ceiling")'
+    ),
+    # אירועי שוק חריגים
+    build_google_news_url(
+        'when:12h ("short seller" OR "short report" OR "activist investor" OR "margin call" OR "spin-off" OR IPO)'
     ),
 ]
 
@@ -154,6 +151,7 @@ SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררנ�
 - אל תוסיף שמות קטגוריה או ציון חשיבות בתוך הטקסט של headline / what_happened / why_it_matters.
 
 החזר JSON תקני בלבד (ללא טקסט מסביב).
+בראשי תיבות בעברית השתמש בגרשיים ״ (ארה״ב, מנכ״ל) ולא ב-", ואל תשתמש במירכאות " בתוך הטקסט.
 אם אין אף כותרת ראויה:
 {"items": []}
 
@@ -242,6 +240,9 @@ def is_trusted_source(source_url):
 def fetch_feed(url, limit=MAX_PER_FEED):
     headers = {"User-Agent": "Mozilla/5.0"}
     resp = requests.get(url, headers=headers, timeout=15)
+    if resp.status_code == 429:  # גוגל מבקש להאט: מחכים ומנסים פעם אחת נוספת
+        time.sleep(15)
+        resp = requests.get(url, headers=headers, timeout=15)
     resp.raise_for_status()
     root = ET.fromstring(resp.content)
     items = []
@@ -307,6 +308,8 @@ def extract_json(raw_text):
     end = cleaned.rfind("}")
     if start != -1 and end != -1 and end > start:
         cleaned = cleaned[start : end + 1]
+    # גרשיים בתוך מילה עברית (ארה"ב, מנכ"ל) שוברים את ה-JSON, לכן מחליפים ל-״
+    cleaned = re.sub(r'(?<=[א-ת])"(?=[א-ת])', "״", cleaned)
     return json.loads(cleaned)
 
 
@@ -323,7 +326,10 @@ def evaluate_headlines(articles, sent_headlines):
     api_url = os.environ["LLM_API_URL"].strip()
     api_key = os.environ["LLM_API_KEY"].strip()
     primary_model = os.environ["LLM_MODEL"].strip()
+    is_google = "generativelanguage.googleapis.com" in api_url
     fallback_raw = os.environ.get("LLM_FALLBACK_MODELS", "").strip()
+    if not fallback_raw and is_google:
+        fallback_raw = GOOGLE_FALLBACK_MODELS
     fallback_models = [m.strip() for m in fallback_raw.split(",") if m.strip()]
     models_to_try = [primary_model] + [
         m for m in fallback_models if m != primary_model
@@ -362,6 +368,9 @@ def evaluate_headlines(articles, sent_headlines):
         }
         if temp_env:
             payload["temperature"] = float(temp_env)
+        if is_google:
+            payload["reasoning_effort"] = "low"  # תשובה מהירה יותר
+            payload["response_format"] = {"type": "json_object"}
 
         for attempt in range(1, max_attempts + 1):
             print(f"Evaluating with model '{model}' (attempt {attempt}/{max_attempts})...")
@@ -369,16 +378,24 @@ def evaluate_headlines(articles, sent_headlines):
                 resp = requests.post(
                     api_url, json=payload, headers=headers, timeout=90
                 )
+                if resp.status_code == 400 and "reasoning_effort" in payload:
+                    print(f"400 from '{model}': {resp.text[:300]} - retrying with basic settings.")
+                    del payload["reasoning_effort"]
+                    payload.pop("response_format", None)
+                    resp = requests.post(
+                        api_url, json=payload, headers=headers, timeout=90
+                    )
             except (
                 requests.exceptions.Timeout,
                 requests.exceptions.ConnectionError,
             ) as e:
                 had_temporary_error = True
                 print(f"Network/timeout error on '{model}': {e}")
+                if m_idx < len(models_to_try) - 1:
+                    print("Switching to fallback model...")
+                    break  # מודל תקוע: עוברים מיד לגיבוי
                 if attempt < max_attempts:
                     time.sleep(10)
-                elif m_idx < len(models_to_try) - 1:
-                    print("Switching to fallback model...")
                 continue
 
             if resp.ok:
@@ -518,7 +535,9 @@ def main():
     ]
     candidates = []
 
-    for feed_url in RSS_FEEDS:
+    for n, feed_url in enumerate(RSS_FEEDS):
+        if n:
+            time.sleep(2)
         try:
             candidates.extend(fetch_feed(feed_url))
         except Exception as e:
@@ -545,8 +564,8 @@ def main():
     print(f"Found {len(fresh)} fresh headlines; evaluating top {len(batch)}.")
     results = evaluate_headlines(batch, cache["sent_headlines"])
     if results is None:
-        print("No usable LLM answer this time - will retry next run.")
-        return
+        # סימון אדום ב-GitHub, כדי שהרצה בלי תשובת AI לא תיראה כהצלחה
+        raise SystemExit("No usable LLM answer from any model - will retry next run.")
 
     selected = select_items(results, batch)
     to_send, waiting = selected[:MAX_POSTS_PER_RUN], selected[MAX_POSTS_PER_RUN:]
@@ -598,8 +617,10 @@ def main():
         except requests.exceptions.RequestException as e:
             print(f"WhatsApp send failed ({type(e).__name__}) - continuing.")
 
-    if failures:
-        raise SystemExit(f"{failures} Discord message(s) failed.")
+    # יוצאים עם שגיאה רק אם שום דבר לא נשלח. אחרת GitHub מדלג על שמירת הזיכרון
+    # ומה שכבר נשלח יישלח שוב בהרצה הבאה.
+    if failures == len(to_send):
+        raise SystemExit(f"All {failures} Discord message(s) failed.")
 
 
 if __name__ == "__main__":
