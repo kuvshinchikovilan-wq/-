@@ -6,15 +6,43 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
+
 import requests
 
 CACHE_FILE = "sent_news.json"
-MAX_CACHE_IDS = 400
+MAX_CACHE_IDS = 2000
 MAX_SENT_HEADLINES = 30
 MAX_AGE_HOURS = 16
+MAX_PER_FEED = 12        # כמה כותרות לקחת מכל חיפוש (החדשות ביותר)
+BATCH_SIZE = 25          # כמה כותרות ה-AI בודק בכל ריצה
+MAX_POSTS_PER_RUN = int(os.environ.get("MAX_POSTS_PER_RUN", "3"))
 MIN_SCORE = int(os.environ.get("MIN_IMPACT_SCORE", "8"))
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+
+# מקורות מאושרים. רק כתבות מהאתרים האלה נבדקות.
+# להוספת אתר: מוסיפים שורה כאן, או דרך משתנה EXTRA_TRUSTED_DOMAINS (מופרד בפסיקים).
+TRUSTED_DOMAINS = {
+    # סוכנויות ועיתונות פיננסית
+    "reuters.com", "bloomberg.com", "wsj.com", "ft.com", "cnbc.com", "apnews.com",
+    "barrons.com", "marketwatch.com", "economist.com", "nikkei.com", "fortune.com",
+    # חדשות כלליות ופוליטיקה
+    "nytimes.com", "washingtonpost.com", "bbc.com", "bbc.co.uk", "theguardian.com",
+    "cnn.com", "foxbusiness.com", "axios.com", "politico.com", "politico.eu",
+    "scmp.com",
+    # טכנולוגיה, תשתיות וקריפטו
+    "theinformation.com", "techcrunch.com", "theverge.com", "datacenterdynamics.com",
+    "utilitydive.com", "spglobal.com", "coindesk.com", "theblock.co",
+    # גופים רשמיים
+    "federalreserve.gov", "sec.gov", "cftc.gov", "ftc.gov", "justice.gov",
+    "treasury.gov", "commerce.gov", "whitehouse.gov", "europa.eu",
+    "bankofengland.co.uk", "boj.or.jp",
+}
+TRUSTED_DOMAINS |= {
+    d.strip().lower()
+    for d in os.environ.get("EXTRA_TRUSTED_DOMAINS", "").split(",")
+    if d.strip()
+}
 
 # צבע הפס בצד בדיסקורד (שדה הקטגוריה לא מוצג כטקסט בפוסט)
 CATEGORY_COLORS = {
@@ -98,7 +126,7 @@ RSS_FEEDS = [
 SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררני מאוד.
 תקבל רשימה ממוספרת של כותרות חדשותיות מהשעות האחרונות, וכן רשימת אירועים שכבר פורסמו לאחרונה.
 
-תפקידך לבחור רק אירוע אחד באמת משמעותי, חדש ומעניין למשקיעים (ציון פנימי 8 עד 10 מתוך 10) מתוך:
+תפקידך לבחור את האירועים המשמעותיים, החדשים והמעניינים באמת למשקיעים (עד 5 אירועים; לרוב יהיו 0 או 1), מתוך:
 - smart_money: פוזיציות לונג/שורט מדווחות (13F, 13D, דוח שורט), אקטיביזם, עסקאות בעלי עניין גדולות, או אמירה/אזהרה חדשה של משקיע או מנכ"ל בולט.
 - politics_reg: הצהרות או מהלכים של בכירים וממשלים (למשל הבית הלבן, אוצר/מסחר, קונגרס, SEC/DOJ/FTC/אירופה) שמשפיעים ישירות על מניות, סחר, שבבים, מכסים, קריפטו או סקטור שלם.
 - macro: החלטות ריבית מפתיעות, מהלכי בנקים מרכזיים (פד, BOJ, ECB, BOE, PBOC), התערבות מטבע, אינפלציה, נזילות או תמריצים.
@@ -106,10 +134,18 @@ SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררנ�
 - infra: הקפאה, עיכוב או ביטול של דאטה סנטרים, בעיות רשת חשמל, חוזי אנרגיה/גרעין, סחורות, נפט וגיאופוליטיקה פיזית.
 - credit: אירועי אשראי, שוק האג"ח/חוב ריבוני, פשיטות רגל גדולות, כשלים בבנקים, הורדות דירוג מהותיות או IPO ענק.
 
-חובה לפסול (להחזיר {"skip": true}):
+חובה לפסול (לא לכלול ברשימה):
 - כתבות דעה, תחזיות שבועיות, המלצות קנייה/מכירה, קליקבייט ("3 מניות לקנות") או סיכומי מסחר יומיים שגרתיים.
 - העלאות/הורדות מחיר יעד שגרתיות של אנליסטים.
 - מיחזור ציטוטים ישנים, כתבות כלליות בלי פעולה/הצהרה/מספר, או חזרה על אירוע שכבר פורסם ברשימה למטה.
+
+ציון חשיבות (impact_score) - דרג בכנות, בלי לנפח:
+- 9-10: אירוע שמזיז את השוק כולו (החלטת ריבית מפתיעה, כשל בנק גדול, מכסים רחבים).
+- 8: אירוע מהותי לסקטור שלם או לחברת ענק.
+- 6-7: מעניין אבל לא חובה לדעת היום.
+- 1-5: שגרתי.
+
+אם כמה כותרות עוסקות באותו אירוע, החזר אותו פעם אחת בלבד.
 
 כללי דיוק וסגנון:
 - אל תמציא שום מספר, היקף כספי, תאריך או סיבה שלא הופיעו במפורש בכותרת.
@@ -118,20 +154,23 @@ SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררנ�
 - אל תוסיף שמות קטגוריה או ציון חשיבות בתוך הטקסט של headline / what_happened / why_it_matters.
 
 החזר JSON תקני בלבד (ללא טקסט מסביב).
-אם אין כותרת שעומדת ברף:
-{"skip": true}
+אם אין אף כותרת ראויה:
+{"items": []}
 
-אם יש כותרת מתאימה:
+אם יש:
 {
-  "skip": false,
-  "article_index": 1,
-  "category": "smart_money | politics_reg | macro | deals | infra | credit",
-  "impact_score": 8,
-  "headline": "כותרת חדה וקצרה בעברית (עד 10-12 מילים)",
-  "what_happened": "1-2 משפטים עובדתיים בלבד על מה דווח",
-  "why_it_matters": [
-    "נקודה קצרה וברורה ראשונה למה זה משנה לשוק",
-    "נקודה קצרה וברורה שנייה (עד 3 נקודות מקסימום)"
+  "items": [
+    {
+      "article_index": 1,
+      "category": "smart_money | politics_reg | macro | deals | infra | credit",
+      "impact_score": 8,
+      "headline": "כותרת חדה וקצרה בעברית (עד 10-12 מילים)",
+      "what_happened": "1-2 משפטים עובדתיים בלבד על מה דווח",
+      "why_it_matters": [
+        "נקודה קצרה וברורה ראשונה למה זה משנה לשוק",
+        "נקודה קצרה וברורה שנייה (עד 3 נקודות מקסימום)"
+      ]
+    }
   ]
 }"""
 
@@ -139,8 +178,12 @@ SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררנ�
 def load_cache():
     if not os.path.exists(CACHE_FILE):
         return {"seen_ids": [], "sent_headlines": []}
-    with open(CACHE_FILE, "r", encoding="utf-8") as f:
-        data = json.load(f)
+    try:
+        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except json.JSONDecodeError as e:
+        print(f"WARNING: {CACHE_FILE} is corrupted ({e}) - starting with empty memory.")
+        return {"seen_ids": [], "sent_headlines": []}
     if isinstance(data, list):
         return {"seen_ids": data, "sent_headlines": []}
     return {
@@ -154,8 +197,11 @@ def save_cache(cache):
         "seen_ids": cache["seen_ids"][-MAX_CACHE_IDS:],
         "sent_headlines": cache["sent_headlines"][-MAX_SENT_HEADLINES:],
     }
-    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+    # כותבים לקובץ זמני ומחליפים, כדי שהפסקה באמצע לא תשבש את הזיכרון
+    tmp_file = CACHE_FILE + ".tmp"
+    with open(tmp_file, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_file, CACHE_FILE)
 
 
 def title_tokens(text):
@@ -188,15 +234,22 @@ def parse_pub_date(pub_text):
         return datetime.min.replace(tzinfo=timezone.utc)
 
 
-def fetch_feed(url, limit=7):
+def is_trusted_source(source_url):
+    host = (urlparse(source_url or "").hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in TRUSTED_DOMAINS)
+
+
+def fetch_feed(url, limit=MAX_PER_FEED):
     headers = {"User-Agent": "Mozilla/5.0"}
     resp = requests.get(url, headers=headers, timeout=15)
     resp.raise_for_status()
     root = ET.fromstring(resp.content)
     items = []
     now_utc = datetime.now(timezone.utc)
+    raw_items = root.findall(".//item")
+    untrusted = 0
 
-    for item in root.findall(".//item")[:limit]:
+    for item in raw_items:
         title_el = item.find("title")
         link_el = item.find("link")
         source_el = item.find("source")
@@ -213,10 +266,15 @@ def fetch_feed(url, limit=7):
             continue
 
         pub_dt = parse_pub_date(pub_el.text if pub_el is not None else "")
-        if pub_dt.year > 2000:
-            age_hours = (now_utc - pub_dt).total_seconds() / 3600.0
-            if age_hours > MAX_AGE_HOURS:
-                continue
+        age_hours = (now_utc - pub_dt).total_seconds() / 3600.0
+        if age_hours > MAX_AGE_HOURS:  # כולל כתבות בלי תאריך תקין
+            continue
+
+        if not is_trusted_source(
+            source_el.get("url", "") if source_el is not None else ""
+        ):
+            untrusted += 1
+            continue
 
         if source_name and raw_title.endswith(f" - {source_name}"):
             title = raw_title[: -(len(source_name) + 3)].strip()
@@ -233,7 +291,12 @@ def fetch_feed(url, limit=7):
                 "pub_dt": pub_dt,
             }
         )
-    return items
+    items.sort(key=lambda x: x["pub_dt"], reverse=True)
+    print(
+        f"Feed: {len(raw_items)} results, {untrusted} from unapproved sources, "
+        f"{len(items)} usable."
+    )
+    return items[:limit]
 
 
 def extract_json(raw_text):
@@ -245,6 +308,15 @@ def extract_json(raw_text):
     if start != -1 and end != -1 and end > start:
         cleaned = cleaned[start : end + 1]
     return json.loads(cleaned)
+
+
+def parse_llm_items(raw_text):
+    """מחזיר רשימת אירועים. זורק ValueError אם התשובה לא במבנה הנדרש."""
+    data = extract_json(raw_text)
+    items = data.get("items")
+    if not isinstance(items, list):
+        raise ValueError("missing 'items' list")
+    return [i for i in items if isinstance(i, dict)]
 
 
 def evaluate_headlines(articles, sent_headlines):
@@ -277,6 +349,8 @@ def evaluate_headlines(articles, sent_headlines):
         "Content-Type": "application/json",
     }
     max_attempts = 2
+    permanent_errors = []
+    had_temporary_error = False
 
     for m_idx, model in enumerate(models_to_try):
         payload = {
@@ -299,6 +373,7 @@ def evaluate_headlines(articles, sent_headlines):
                 requests.exceptions.Timeout,
                 requests.exceptions.ConnectionError,
             ) as e:
+                had_temporary_error = True
                 print(f"Network/timeout error on '{model}': {e}")
                 if attempt < max_attempts:
                     time.sleep(10)
@@ -307,15 +382,19 @@ def evaluate_headlines(articles, sent_headlines):
                 continue
 
             if resp.ok:
-                content = resp.json()["choices"][0]["message"].get("content") or ""
-                if not content.strip():
-                    return {"skip": True}
-                return extract_json(content)
+                try:
+                    content = resp.json()["choices"][0]["message"].get("content") or ""
+                    return parse_llm_items(content)
+                except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
+                    had_temporary_error = True
+                    print(f"Unusable answer from '{model}': {e!r}")
+                    continue
 
             print(
                 f"LLM API error {resp.status_code} on '{model}': {resp.text[:500]}"
             )
             if resp.status_code in RETRYABLE_STATUS_CODES:
+                had_temporary_error = True
                 if attempt < max_attempts:
                     wait_sec = 20 if resp.status_code == 429 else 12
                     print(
@@ -326,9 +405,48 @@ def evaluate_headlines(articles, sent_headlines):
                     print("Switching to fallback model...")
                 continue
 
-            resp.raise_for_status()
+            # שגיאה קבועה (למשל מודל שהוסר): אין טעם לנסות שוב, עוברים למודל הבא
+            permanent_errors.append(f"{model}: HTTP {resp.status_code}")
+            break
 
+    if permanent_errors and not had_temporary_error:
+        raise RuntimeError("All LLM models failed: " + "; ".join(permanent_errors))
     return None
+
+
+def select_items(results, batch):
+    """בודק את תשובת ה-AI ומחזיר [(ציון, אירוע, כתבה)] מהחשוב לפחות חשוב."""
+    selected, used = [], set()
+    for data in results:
+        idx = data.get("article_index")
+        if isinstance(idx, bool) or not isinstance(idx, int) or not 1 <= idx <= len(batch):
+            print(f"Invalid article_index ({idx}) - ignoring item.")
+            continue
+        try:
+            score = int(data.get("impact_score", 0))
+        except (TypeError, ValueError):
+            score = 0
+        headline = str(data.get("headline") or "").strip()
+        what_happened = str(data.get("what_happened") or "").strip()
+        if score < MIN_SCORE:
+            print(f"Score {score} below {MIN_SCORE}: {batch[idx - 1]['title']}")
+            continue
+        if not headline or not what_happened or idx in used:
+            print(f"Incomplete or duplicate item for article {idx} - ignoring.")
+            continue
+        used.add(idx)
+        bullets = data.get("why_it_matters") or []
+        if not isinstance(bullets, list):
+            bullets = [bullets]
+        clean = {
+            "headline": headline,
+            "what_happened": what_happened,
+            "category": str(data.get("category") or ""),
+            "why_it_matters": [str(b) for b in bullets if b],
+        }
+        selected.append((score, clean, batch[idx - 1]))
+    selected.sort(key=lambda x: x[0], reverse=True)
+    return selected
 
 
 def build_discord_embed(data, link, source_name):
@@ -423,73 +541,65 @@ def main():
         print("No new headlines found.")
         return
 
-    batch = fresh[:15]
+    batch = fresh[:BATCH_SIZE]
     print(f"Found {len(fresh)} fresh headlines; evaluating top {len(batch)}.")
-    try:
-        result = evaluate_headlines(batch, cache["sent_headlines"])
-    except json.JSONDecodeError as e:
-        print(f"LLM returned invalid JSON: {e}")
+    results = evaluate_headlines(batch, cache["sent_headlines"])
+    if results is None:
+        print("No usable LLM answer this time - will retry next run.")
         return
 
-    if result is None:
-        print(
-            "Temporary LLM overload/timeout across all attempts — skipping cleanly; will retry next run."
-        )
-        return
+    selected = select_items(results, batch)
+    to_send, waiting = selected[:MAX_POSTS_PER_RUN], selected[MAX_POSTS_PER_RUN:]
 
-    cache["seen_ids"].extend(item["id"] for item in batch)
-
-    if result.get("skip", True):
-        save_cache(cache)
-        print("AI skipped — nothing strong enough right now.")
-        return
-
-    try:
-        score = int(result.get("impact_score", 0))
-    except (TypeError, ValueError):
-        score = 0
-
-    if score < MIN_SCORE:
-        save_cache(cache)
-        print(f"Skipped — score {score} below threshold {MIN_SCORE}.")
-        return
-
-    idx = result.get("article_index")
-    if isinstance(idx, bool) or not isinstance(idx, int) or idx < 1 or idx > len(batch):
-        save_cache(cache)
-        print(f"Invalid article_index ({idx}) — skipping.")
-        return
-
-    headline = str(result.get("headline", "")).strip()
-    what_happened = str(result.get("what_happened", "")).strip()
-    if not headline or not what_happened:
-        save_cache(cache)
-        print("LLM response missing headline or what_happened — skipping.")
-        return
-
-    selected = batch[idx - 1]
-    discord_payload = build_discord_embed(
-        result, selected["link"], selected["source"]
-    )
-    wa_text = build_whatsapp_text(result, selected["link"], selected["source"])
-
-    send_discord(discord_payload, os.environ["DISCORD_NEWS_WEBHOOK"])
-    print(f"Sent to Discord: {headline} (internal score: {score})")
-
-    preview_webhook = os.environ.get("DISCORD_WA_PREVIEW_WEBHOOK", "").strip()
-    if preview_webhook:
-        send_discord({"content": wa_text[:1950]}, preview_webhook)
-
-    send_whatsapp(wa_text)
-
-    cache["sent_headlines"].append(
-        {
-            "title": f"{headline} | {selected['title']}",
-            "url": selected["link"],
-            "sent_at": datetime.now(timezone.utc).isoformat(),
-        }
-    )
+    # כתבות שנבחרו לא מסומנות "נראו" עד שנשלחו בפועל, כדי שלא ילכו לאיבוד
+    selected_ids = {article["id"] for _, _, article in selected}
+    cache["seen_ids"].extend(a["id"] for a in batch if a["id"] not in selected_ids)
     save_cache(cache)
+
+    if not selected:
+        print("Nothing strong enough right now.")
+        return
+    if waiting:
+        print(f"{len(waiting)} more item(s) will be considered again next run.")
+
+    failures = 0
+    for score, data, article in to_send:
+        try:
+            send_discord(
+                build_discord_embed(data, article["link"], article["source"]),
+                os.environ["DISCORD_NEWS_WEBHOOK"],
+            )
+        except requests.exceptions.RequestException as e:
+            failures += 1
+            print(f"Discord send failed ({type(e).__name__}) - will retry next run.")
+            continue
+        print(f"Sent to Discord: {data['headline']} (internal score: {score})")
+
+        # שומרים מיד אחרי דיסקורד, כדי שתקלה בוואטסאפ לא תגרום לשליחה כפולה
+        cache["seen_ids"].append(article["id"])
+        cache["sent_headlines"].append(
+            {
+                "title": f"{data['headline']} | {article['title']}",
+                "url": article["link"],
+                "sent_at": datetime.now(timezone.utc).isoformat(),
+            }
+        )
+        save_cache(cache)
+
+        wa_text = build_whatsapp_text(data, article["link"], article["source"])
+        preview_webhook = os.environ.get("DISCORD_WA_PREVIEW_WEBHOOK", "").strip()
+        if preview_webhook:
+            try:
+                send_discord({"content": wa_text[:1950]}, preview_webhook)
+            except requests.exceptions.RequestException as e:
+                print(f"WhatsApp preview failed ({type(e).__name__}) - continuing.")
+        try:
+            send_whatsapp(wa_text)
+        except requests.exceptions.RequestException as e:
+            print(f"WhatsApp send failed ({type(e).__name__}) - continuing.")
+
+    if failures:
+        raise SystemExit(f"{failures} Discord message(s) failed.")
 
 
 if __name__ == "__main__":
