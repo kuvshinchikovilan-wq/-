@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -13,6 +14,7 @@ MAX_CACHE_IDS = 400
 MAX_SENT_HEADLINES = 30
 MAX_AGE_HOURS = 16
 MIN_SCORE = int(os.environ.get("MIN_IMPACT_SCORE", "8"))
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 # צבע הפס בצד בדיסקורד (שדה הקטגוריה לא מוצג כטקסט בפוסט)
 CATEGORY_COLORS = {
@@ -246,9 +248,14 @@ def extract_json(raw_text):
 
 
 def evaluate_headlines(articles, sent_headlines):
-    api_url = os.environ["LLM_API_URL"]
-    api_key = os.environ["LLM_API_KEY"]
-    model = os.environ["LLM_MODEL"]
+    api_url = os.environ["LLM_API_URL"].strip()
+    api_key = os.environ["LLM_API_KEY"].strip()
+    primary_model = os.environ["LLM_MODEL"].strip()
+    fallback_raw = os.environ.get("LLM_FALLBACK_MODELS", "").strip()
+    fallback_models = [m.strip() for m in fallback_raw.split(",") if m.strip()]
+    models_to_try = [primary_model] + [
+        m for m in fallback_models if m != primary_model
+    ]
 
     numbered = "\n".join(
         f"[{idx}] {a['title']} | {a['source']}"
@@ -264,30 +271,64 @@ def evaluate_headlines(articles, sent_headlines):
         f"כותרות חדשות לבדיקה:\n{numbered}"
     )
 
-    payload = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_msg},
-        ],
-    }
     temp_env = os.environ.get("LLM_TEMPERATURE", "").strip()
-    if temp_env:
-        payload["temperature"] = float(temp_env)
-
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
-    resp = requests.post(api_url, json=payload, headers=headers, timeout=180)
-    if not resp.ok:
-        print(f"LLM API error {resp.status_code}: {resp.text[:500]}")
-        resp.raise_for_status()
+    max_attempts = 2
 
-    content = resp.json()["choices"][0]["message"].get("content") or ""
-    if not content.strip():
-        return {"skip": True}
-    return extract_json(content)
+    for m_idx, model in enumerate(models_to_try):
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_msg},
+            ],
+        }
+        if temp_env:
+            payload["temperature"] = float(temp_env)
+
+        for attempt in range(1, max_attempts + 1):
+            print(f"Evaluating with model '{model}' (attempt {attempt}/{max_attempts})...")
+            try:
+                resp = requests.post(
+                    api_url, json=payload, headers=headers, timeout=90
+                )
+            except (
+                requests.exceptions.Timeout,
+                requests.exceptions.ConnectionError,
+            ) as e:
+                print(f"Network/timeout error on '{model}': {e}")
+                if attempt < max_attempts:
+                    time.sleep(10)
+                elif m_idx < len(models_to_try) - 1:
+                    print("Switching to fallback model...")
+                continue
+
+            if resp.ok:
+                content = resp.json()["choices"][0]["message"].get("content") or ""
+                if not content.strip():
+                    return {"skip": True}
+                return extract_json(content)
+
+            print(
+                f"LLM API error {resp.status_code} on '{model}': {resp.text[:500]}"
+            )
+            if resp.status_code in RETRYABLE_STATUS_CODES:
+                if attempt < max_attempts:
+                    wait_sec = 20 if resp.status_code == 429 else 12
+                    print(
+                        f"Temporary error ({resp.status_code}), retrying in {wait_sec}s..."
+                    )
+                    time.sleep(wait_sec)
+                elif m_idx < len(models_to_try) - 1:
+                    print("Switching to fallback model...")
+                continue
+
+            resp.raise_for_status()
+
+    return None
 
 
 def build_discord_embed(data, link, source_name):
@@ -388,6 +429,12 @@ def main():
         result = evaluate_headlines(batch, cache["sent_headlines"])
     except json.JSONDecodeError as e:
         print(f"LLM returned invalid JSON: {e}")
+        return
+
+    if result is None:
+        print(
+            "Temporary LLM overload/timeout across all attempts — skipping cleanly; will retry next run."
+        )
         return
 
     cache["seen_ids"].extend(item["id"] for item in batch)
