@@ -1,0 +1,49 @@
+name: Global News Radar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: global-news-radar
+  cancel-in-progress: true
+
+jobs:
+  scan_news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run news radar
+        env:
+          DISCORD_NEWS_WEBHOOK: ${{ secrets.DISCORD_NEWS_WEBHOOK }}
+          DISCORD_WA_PREVIEW_WEBHOOK: ${{ secrets.DISCORD_WA_PREVIEW_WEBHOOK }}
+          LLM_API_URL: ${{ secrets.LLM_API_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_TEMPERATURE: ${{ secrets.LLM_TEMPERATURE }}
+          WHATSAPP_SEND_URL: ${{ secrets.WHATSAPP_SEND_URL }}
+          WHATSAPP_CHAT_ID: ${{ secrets.WHATSAPP_CHAT_ID }}
+          WHATSAPP_AUTH_HEADER: ${{ secrets.WHATSAPP_AUTH_HEADER }}
+          MIN_IMPACT_SCORE: "8"
+        run: python news_bot.py
+
+      - name: Save news cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f sent_news.json ]; then
+            git add sent_news.json
+            git diff --cached --quiet || (git commit -m "Update news radar cache [skip ci]" && git push)
+          fi
