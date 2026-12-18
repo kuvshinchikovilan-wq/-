@@ -1,0 +1,441 @@
+import hashlib
+import json
+import os
+import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import quote_plus
+import requests
+
+CACHE_FILE = "sent_news.json"
+MAX_CACHE_IDS = 400
+MAX_SENT_HEADLINES = 30
+MAX_AGE_HOURS = 16
+MIN_SCORE = int(os.environ.get("MIN_IMPACT_SCORE", "8"))
+
+# צבע הפס בצד בדיסקורד (שדה הקטגוריה לא מוצג כטקסט בפוסט)
+CATEGORY_COLORS = {
+    "smart_money": 0xF1C40F,   # זהב - כסף חכם ודמויות מפתח
+    "politics_reg": 0xE74C3C,  # אדום - פוליטיקאים, ממשל ורגולציה
+    "macro": 0xE67E22,         # כתום - בנקים מרכזיים ומאקרו
+    "deals": 0x00B8D9,         # כחול-טורקיז - עסקאות ושרשרת אספקה
+    "infra": 0x9B59B6,         # סגול - תשתיות, דאטה סנטרים ואנרגיה
+    "credit": 0x2ECC71,        # ירוק - אשראי, חוב ואירועי שוק חריגים
+}
+
+STOPWORDS = {
+    "the", "a", "an", "to", "of", "in", "on", "for", "and", "or", "as",
+    "at", "by", "with", "is", "are", "was", "were", "from", "over", "after",
+    "says", "said", "new", "its", "his", "her", "their", "be", "will", "about",
+}
+
+
+def build_google_news_url(query):
+    return (
+        f"https://news.google.com/rss/search?q={quote_plus(query)}"
+        "&hl=en-US&gl=US&ceid=US:en"
+    )
+
+
+RSS_FEEDS = [
+    # 1. כסף חכם ודמויות מפתח
+    build_google_news_url(
+        '("Michael Burry" OR "Stanley Druckenmiller" OR "Bill Ackman" OR "Berkshire Hathaway" '
+        'OR "Warren Buffett" OR "David Tepper" OR "Howard Marks" OR "Ray Dalio" '
+        'OR "Jamie Dimon" OR "Larry Fink" OR "Ken Griffin" OR "Steve Cohen" '
+        'OR "Cathie Wood" OR "Jensen Huang" OR "Elon Musk") '
+        '(short OR long OR stake OR 13F OR 13D OR activist OR buys OR sells OR warns OR letter OR bet OR insider) when:12h'
+    ),
+    # 2. ממשל ארה"ב, פוליטיקאים ומדיניות סחר
+    build_google_news_url(
+        '(Trump OR "White House" OR "Scott Bessent" OR "Howard Lutnick" OR "Jamieson Greer" '
+        'OR "Senate Banking" OR Congress OR Treasury OR Commerce) '
+        '(NVIDIA OR "Jensen Huang" OR Apple OR TSMC OR China OR chip OR AI OR semiconductor '
+        'OR tariff OR crypto OR oil OR bank) '
+        '(backs OR defends OR endorses OR slams OR ban OR restrict OR exempt OR sanction '
+        'OR deal OR "executive order" OR hearing OR testimony OR talks) when:12h'
+    ),
+    # 3. בנקים מרכזיים ומאקרו גלובלי
+    build_google_news_url(
+        '("Federal Reserve" OR "Kevin Warsh" OR FOMC OR "Bank of Japan" OR BOJ OR "Kazuo Ueda" '
+        'OR ECB OR "Christine Lagarde" OR "Pablo Hernandez de Cos" OR "Bank of England" '
+        'OR PBOC OR "Xi Jinping") '
+        '(rate OR hike OR cut OR yield OR inflation OR CPI OR payrolls OR liquidity '
+        'OR QT OR QE OR "balance sheet" OR intervention OR yen OR dollar OR stimulus) when:12h'
+    ),
+    # 4. רגולציה, משפט, הגבלים עסקיים וקריפטו
+    build_google_news_url(
+        '(SEC OR "Paul Atkins" OR CFTC OR DOJ OR FTC OR "European Commission") '
+        '(lawsuit OR probe OR investigation OR settlement OR fine OR approve OR reject '
+        'OR ban OR bill OR antitrust OR crypto OR Bitcoin OR ETF OR stablecoin OR merger OR bank) when:12h'
+    ),
+    # 5. עסקאות ענק, שבבים, תחזיות ושרשרת אספקה
+    build_google_news_url(
+        '(Micron OR Apple OR NVIDIA OR TSMC OR Broadcom OR AMD OR ASML '
+        'OR Microsoft OR Meta OR Amazon OR Google OR Oracle OR Intel OR Palantir) '
+        '("supply deal" OR billion OR acquisition OR merger OR buyout OR contract '
+        'OR capex OR guidance OR warning OR backlog OR foundry OR HBM OR memory OR "AI chips") when:12h'
+    ),
+    # 6. תשתיות פיזיות, דאטה סנטרים, אנרגיה וגיאופוליטיקה
+    build_google_news_url(
+        '("data center" OR "semiconductor fab" OR "power grid" OR nuclear OR uranium '
+        'OR OPEC OR "Strait of Hormuz" OR Taiwan OR "crude oil" OR LNG OR copper OR gold) '
+        '(halted OR delayed OR cancelled OR pause OR shortage OR outage OR gigawatt '
+        'OR approval OR embargo OR strike OR "output cut" OR pipeline OR sanction) when:12h'
+    ),
+    # 7. אשראי, חוב ריבוני ואירועי שוק חריגים
+    build_google_news_url(
+        '("credit crunch" OR "debt ceiling" OR "sovereign debt" OR "bond auction" '
+        'OR "yield spike" OR "bank failure" OR default OR bankruptcy OR "short report" '
+        'OR "short seller" OR "activist investor" OR "margin call" OR downgrade '
+        'OR "spin-off" OR IPO) when:12h'
+    ),
+]
+
+SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררני מאוד.
+תקבל רשימה ממוספרת של כותרות חדשותיות מהשעות האחרונות, וכן רשימת אירועים שכבר פורסמו לאחרונה.
+
+תפקידך לבחור רק אירוע אחד באמת משמעותי, חדש ומעניין למשקיעים (ציון פנימי 8 עד 10 מתוך 10) מתוך:
+- smart_money: פוזיציות לונג/שורט מדווחות (13F, 13D, דוח שורט), אקטיביזם, עסקאות בעלי עניין גדולות, או אמירה/אזהרה חדשה של משקיע או מנכ"ל בולט.
+- politics_reg: הצהרות או מהלכים של בכירים וממשלים (למשל הבית הלבן, אוצר/מסחר, קונגרס, SEC/DOJ/FTC/אירופה) שמשפיעים ישירות על מניות, סחר, שבבים, מכסים, קריפטו או סקטור שלם.
+- macro: החלטות ריבית מפתיעות, מהלכי בנקים מרכזיים (פד, BOJ, ECB, BOE, PBOC), התערבות מטבע, אינפלציה, נזילות או תמריצים.
+- deals: הסכמי אספקה, מיזוגים ורכישות במיליארדים, שינוי משמעותי ב-CapEx או עדכון תחזית (Guidance) רוחבי.
+- infra: הקפאה, עיכוב או ביטול של דאטה סנטרים, בעיות רשת חשמל, חוזי אנרגיה/גרעין, סחורות, נפט וגיאופוליטיקה פיזית.
+- credit: אירועי אשראי, שוק האג"ח/חוב ריבוני, פשיטות רגל גדולות, כשלים בבנקים, הורדות דירוג מהותיות או IPO ענק.
+
+חובה לפסול (להחזיר {"skip": true}):
+- כתבות דעה, תחזיות שבועיות, המלצות קנייה/מכירה, קליקבייט ("3 מניות לקנות") או סיכומי מסחר יומיים שגרתיים.
+- העלאות/הורדות מחיר יעד שגרתיות של אנליסטים.
+- מיחזור ציטוטים ישנים, כתבות כלליות בלי פעולה/הצהרה/מספר, או חזרה על אירוע שכבר פורסם ברשימה למטה.
+
+כללי דיוק וסגנון:
+- אל תמציא שום מספר, היקף כספי, תאריך או סיבה שלא הופיעו במפורש בכותרת.
+- בפוזיציות כסף חכם: ציין אם מדובר בדיווח תקופתי (כגון 13F), דוח שורט או אמירה חדשה — אל תציג דיווח בדיעבד כעסקה מהבוקר.
+- כתיבה בעברית טבעית, חדה, עניינית וללא המלצות השקעה. בלי אימוג'ים.
+- אל תוסיף שמות קטגוריה או ציון חשיבות בתוך הטקסט של headline / what_happened / why_it_matters.
+
+החזר JSON תקני בלבד (ללא טקסט מסביב).
+אם אין כותרת שעומדת ברף:
+{"skip": true}
+
+אם יש כותרת מתאימה:
+{
+  "skip": false,
+  "article_index": 1,
+  "category": "smart_money | politics_reg | macro | deals | infra | credit",
+  "impact_score": 8,
+  "headline": "כותרת חדה וקצרה בעברית (עד 10-12 מילים)",
+  "what_happened": "1-2 משפטים עובדתיים בלבד על מה דווח",
+  "why_it_matters": [
+    "נקודה קצרה וברורה ראשונה למה זה משנה לשוק",
+    "נקודה קצרה וברורה שנייה (עד 3 נקודות מקסימום)"
+  ]
+}"""
+
+
+def load_cache():
+    if not os.path.exists(CACHE_FILE):
+        return {"seen_ids": [], "sent_headlines": []}
+    with open(CACHE_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if isinstance(data, list):
+        return {"seen_ids": data, "sent_headlines": []}
+    return {
+        "seen_ids": data.get("seen_ids", []),
+        "sent_headlines": data.get("sent_headlines", []),
+    }
+
+
+def save_cache(cache):
+    payload = {
+        "seen_ids": cache["seen_ids"][-MAX_CACHE_IDS:],
+        "sent_headlines": cache["sent_headlines"][-MAX_SENT_HEADLINES:],
+    }
+    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+
+def title_tokens(text):
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return {w for w in words if len(w) > 2 and w not in STOPWORDS}
+
+
+def is_similar_title(tokens, seen_token_sets, threshold=0.55):
+    if not tokens:
+        return False
+    for other in seen_token_sets:
+        if not other:
+            continue
+        inter = len(tokens & other)
+        union = len(tokens | other)
+        if union and (inter / union) >= threshold:
+            return True
+    return False
+
+
+def parse_pub_date(pub_text):
+    if not pub_text:
+        return datetime.min.replace(tzinfo=timezone.utc)
+    try:
+        dt = parsedate_to_datetime(pub_text.strip())
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return datetime.min.replace(tzinfo=timezone.utc)
+
+
+def fetch_feed(url, limit=7):
+    headers = {"User-Agent": "Mozilla/5.0"}
+    resp = requests.get(url, headers=headers, timeout=15)
+    resp.raise_for_status()
+    root = ET.fromstring(resp.content)
+    items = []
+    now_utc = datetime.now(timezone.utc)
+
+    for item in root.findall(".//item")[:limit]:
+        title_el = item.find("title")
+        link_el = item.find("link")
+        source_el = item.find("source")
+        pub_el = item.find("pubDate")
+        if title_el is None or link_el is None:
+            continue
+
+        raw_title = (title_el.text or "").strip()
+        link = (link_el.text or "").strip()
+        source_name = (
+            (source_el.text or "").strip() if source_el is not None else "מקור חיצוני"
+        )
+        if not raw_title or not link:
+            continue
+
+        pub_dt = parse_pub_date(pub_el.text if pub_el is not None else "")
+        if pub_dt.year > 2000:
+            age_hours = (now_utc - pub_dt).total_seconds() / 3600.0
+            if age_hours > MAX_AGE_HOURS:
+                continue
+
+        if source_name and raw_title.endswith(f" - {source_name}"):
+            title = raw_title[: -(len(source_name) + 3)].strip()
+        else:
+            title = raw_title
+
+        item_id = hashlib.md5(link.encode("utf-8")).hexdigest()[:12]
+        items.append(
+            {
+                "id": item_id,
+                "title": title,
+                "source": source_name or "מקור חיצוני",
+                "link": link,
+                "pub_dt": pub_dt,
+            }
+        )
+    return items
+
+
+def extract_json(raw_text):
+    cleaned = raw_text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        cleaned = cleaned[start : end + 1]
+    return json.loads(cleaned)
+
+
+def evaluate_headlines(articles, sent_headlines):
+    api_url = os.environ["LLM_API_URL"]
+    api_key = os.environ["LLM_API_KEY"]
+    model = os.environ["LLM_MODEL"]
+
+    numbered = "\n".join(
+        f"[{idx}] {a['title']} | {a['source']}"
+        for idx, a in enumerate(articles, start=1)
+    )
+    recent_text = (
+        "\n".join(f"- {h['title']}" for h in sent_headlines[-20:])
+        if sent_headlines
+        else "אין"
+    )
+    user_msg = (
+        f"אירועים שכבר פורסמו לאחרונה (אל תחזור עליהם):\n{recent_text}\n\n"
+        f"כותרות חדשות לבדיקה:\n{numbered}"
+    )
+
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_msg},
+        ],
+    }
+    temp_env = os.environ.get("LLM_TEMPERATURE", "").strip()
+    if temp_env:
+        payload["temperature"] = float(temp_env)
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    resp = requests.post(api_url, json=payload, headers=headers, timeout=60)
+    if not resp.ok:
+        print(f"LLM API error {resp.status_code}: {resp.text[:500]}")
+        resp.raise_for_status()
+
+    content = resp.json()["choices"][0]["message"].get("content") or ""
+    if not content.strip():
+        return {"skip": True}
+    return extract_json(content)
+
+
+def build_discord_embed(data, link, source_name):
+    bullets = data.get("why_it_matters") or []
+    if isinstance(bullets, str):
+        bullets = [bullets]
+    bullets_text = "\n".join(f"• {b.strip()}" for b in bullets[:3] if b.strip())
+
+    parts = ["**מה קרה**", data["what_happened"].strip()]
+    if bullets_text:
+        parts.extend(["", "**למה זה משנה**", bullets_text])
+    parts.extend(["", f"מקור: [{source_name}]({link})"])
+
+    embed = {
+        "title": data["headline"].strip()[:256],
+        "description": "\n".join(parts)[:4096],
+        "color": CATEGORY_COLORS.get(data.get("category", ""), 0x3498DB),
+        "footer": {"text": "IlanKuv Market Radar"},
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+    return {"embeds": [embed]}
+
+
+def build_whatsapp_text(data, link, source_name):
+    bullets = data.get("why_it_matters") or []
+    if isinstance(bullets, str):
+        bullets = [bullets]
+    bullets_text = "\n".join(f"• {b.strip()}" for b in bullets[:3] if b.strip())
+
+    parts = [f"*{data['headline'].strip()}*", "", data["what_happened"].strip()]
+    if bullets_text:
+        parts.extend(["", "*למה זה משנה:*", bullets_text])
+    parts.extend(["", f"לקריאה ב-{source_name}:", link])
+    return "\n".join(parts)
+
+
+def send_discord(payload, webhook_url):
+    resp = requests.post(webhook_url, json=payload, timeout=15)
+    if not resp.ok:
+        print(f"Discord error {resp.status_code}: {resp.text[:500]}")
+        resp.raise_for_status()
+
+
+def send_whatsapp(wa_text):
+    send_url = os.environ.get("WHATSAPP_SEND_URL", "").strip()
+    chat_id = os.environ.get("WHATSAPP_CHAT_ID", "").strip()
+    auth_header = os.environ.get("WHATSAPP_AUTH_HEADER", "").strip()
+    if not send_url or not chat_id:
+        print("WhatsApp auto-send not configured — skipping.")
+        return
+
+    headers = {"Content-Type": "application/json"}
+    if auth_header:
+        headers["Authorization"] = auth_header
+
+    # שמות השדות (chatId / message) משתנים בהתאם לספק השער שתבחר
+    payload = {"chatId": chat_id, "message": wa_text}
+    resp = requests.post(send_url, json=payload, headers=headers, timeout=20)
+    if not resp.ok:
+        print(f"WhatsApp error {resp.status_code}: {resp.text[:500]}")
+        resp.raise_for_status()
+
+
+def main():
+    cache = load_cache()
+    seen_set = set(cache["seen_ids"])
+    seen_token_sets = [
+        title_tokens(h.get("title", "")) for h in cache["sent_headlines"]
+    ]
+    candidates = []
+
+    for feed_url in RSS_FEEDS:
+        try:
+            candidates.extend(fetch_feed(feed_url))
+        except Exception as e:
+            print(f"Feed error ({feed_url}): {e}")
+
+    # מיון מהכותרת החדשה ביותר לישנה ביותר וניקוי כפילויות בין אתרים
+    candidates.sort(key=lambda x: x["pub_dt"], reverse=True)
+    fresh = []
+    for item in candidates:
+        if item["id"] in seen_set:
+            continue
+        toks = title_tokens(item["title"])
+        if is_similar_title(toks, seen_token_sets):
+            continue
+        seen_set.add(item["id"])
+        seen_token_sets.append(toks)
+        fresh.append(item)
+
+    if not fresh:
+        print("No new headlines found.")
+        return
+
+    batch = fresh[:30]
+    try:
+        result = evaluate_headlines(batch, cache["sent_headlines"])
+    except json.JSONDecodeError as e:
+        print(f"LLM returned invalid JSON: {e}")
+        return
+
+    cache["seen_ids"].extend(item["id"] for item in batch)
+
+    if result.get("skip", True):
+        save_cache(cache)
+        print("AI skipped — nothing strong enough right now.")
+        return
+
+    try:
+        score = int(result.get("impact_score", 0))
+    except (TypeError, ValueError):
+        score = 0
+
+    if score < MIN_SCORE:
+        save_cache(cache)
+        print(f"Skipped — score {score} below threshold {MIN_SCORE}.")
+        return
+
+    idx = result.get("article_index")
+    if not isinstance(idx, int) or idx < 1 or idx > len(batch):
+        save_cache(cache)
+        print(f"Invalid article_index ({idx}) — skipping.")
+        return
+
+    selected = batch[idx - 1]
+    discord_payload = build_discord_embed(
+        result, selected["link"], selected["source"]
+    )
+    wa_text = build_whatsapp_text(result, selected["link"], selected["source"])
+
+    send_discord(discord_payload, os.environ["DISCORD_NEWS_WEBHOOK"])
+    print(f"Sent to Discord: {result['headline']} (internal score: {score})")
+
+    preview_webhook = os.environ.get("DISCORD_WA_PREVIEW_WEBHOOK", "").strip()
+    if preview_webhook:
+        send_discord({"content": wa_text[:1950]}, preview_webhook)
+
+    send_whatsapp(wa_text)
+
+    cache["sent_headlines"].append(
+        {
+            "title": f"{result['headline']} | {selected['title']}",
+            "url": selected["link"],
+            "sent_at": datetime.now(timezone.utc).isoformat(),
+        }
+    )
+    save_cache(cache)
+
+
+if __name__ == "__main__":
+    main()
