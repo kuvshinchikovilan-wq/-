@@ -1,18 +1,21 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "week": "2026-W50",
   "daily": [
     "ANET",
-    "AVGO",
     "CSCO",
+    "FTNT",
     "META",
-    "MPWR",
-    "MU",
+    "PANW",
     "PLTR"
   ],
   "weekly": [
+    "ANET",
+    "APP",
     "AVGO",
     "CSCO",
-    "MPWR"
+    "DUOL",
+    "MPWR",
+    "PANW"
   ]
 }
