@@ -279,7 +279,7 @@ def evaluate_headlines(articles, sent_headlines):
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
-    resp = requests.post(api_url, json=payload, headers=headers, timeout=60)
+    resp = requests.post(api_url, json=payload, headers=headers, timeout=180)
     if not resp.ok:
         print(f"LLM API error {resp.status_code}: {resp.text[:500]}")
         resp.raise_for_status()
@@ -382,7 +382,8 @@ def main():
         print("No new headlines found.")
         return
 
-    batch = fresh[:30]
+    batch = fresh[:15]
+    print(f"Found {len(fresh)} fresh headlines; evaluating top {len(batch)}.")
     try:
         result = evaluate_headlines(batch, cache["sent_headlines"])
     except json.JSONDecodeError as e:
@@ -407,9 +408,16 @@ def main():
         return
 
     idx = result.get("article_index")
-    if not isinstance(idx, int) or idx < 1 or idx > len(batch):
+    if isinstance(idx, bool) or not isinstance(idx, int) or idx < 1 or idx > len(batch):
         save_cache(cache)
         print(f"Invalid article_index ({idx}) — skipping.")
+        return
+
+    headline = str(result.get("headline", "")).strip()
+    what_happened = str(result.get("what_happened", "")).strip()
+    if not headline or not what_happened:
+        save_cache(cache)
+        print("LLM response missing headline or what_happened — skipping.")
         return
 
     selected = batch[idx - 1]
@@ -419,7 +427,7 @@ def main():
     wa_text = build_whatsapp_text(result, selected["link"], selected["source"])
 
     send_discord(discord_payload, os.environ["DISCORD_NEWS_WEBHOOK"])
-    print(f"Sent to Discord: {result['headline']} (internal score: {score})")
+    print(f"Sent to Discord: {headline} (internal score: {score})")
 
     preview_webhook = os.environ.get("DISCORD_WA_PREVIEW_WEBHOOK", "").strip()
     if preview_webhook:
@@ -429,7 +437,7 @@ def main():
 
     cache["sent_headlines"].append(
         {
-            "title": f"{result['headline']} | {selected['title']}",
+            "title": f"{headline} | {selected['title']}",
             "url": selected["link"],
             "sent_at": datetime.now(timezone.utc).isoformat(),
         }
