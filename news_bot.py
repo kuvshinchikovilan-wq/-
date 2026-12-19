@@ -1,7 +1,9 @@
 import hashlib
+import html
 import json
 import os
 import re
+import sys
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -18,6 +20,10 @@ MAX_PER_FEED = 12        # כמה כותרות לקחת מכל חיפוש (הח�
 BATCH_SIZE = 25          # כמה כותרות ה-AI בודק בכל ריצה
 MAX_POSTS_PER_RUN = int(os.environ.get("MAX_POSTS_PER_RUN", "3"))
 MIN_SCORE = int(os.environ.get("MIN_IMPACT_SCORE", "8"))
+# הרצה מענף שאינו main היא הרצת ניסיון: הפוסט נכתב ליומן בלבד ולא נשלח לאף ערוץ
+DRY_RUN = os.environ.get("GITHUB_REF_NAME", "main") != "main"
+if DRY_RUN:
+    MIN_SCORE = min(MIN_SCORE, 6)
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 # מקורות מאושרים. רק כתבות מהאתרים האלה נבדקות.
@@ -45,6 +51,7 @@ TRUSTED_DOMAINS |= {
 }
 
 # מודלי גיבוי של Google, אם לא הוגדר LLM_FALLBACK_MODELS
+GOOGLE_HOST = "generativelanguage.googleapis.com"
 GOOGLE_FALLBACK_MODELS = "gemini-3.6-flash,gemini-3.5-flash-lite"
 
 # צבע הפס בצד בדיסקורד (שדה הקטגוריה לא מוצג כטקסט בפוסט)
@@ -120,6 +127,22 @@ RSS_FEEDS = [
     ),
 ]
 
+# פידים של האתרים עצמם. הם כוללים תקציר לכל כתבה, ומהם מגיע הפירוט בפוסט.
+SUMMARY_FEEDS = [
+    "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+    "https://www.cnbc.com/id/10000664/device/rss/rss.html",
+    "https://feeds.bloomberg.com/markets/news.rss",
+    "https://feeds.bloomberg.com/economics/news.rss",
+    "https://feeds.bloomberg.com/technology/news.rss",
+    "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+    "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "https://www.theguardian.com/business/rss",
+    "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+    "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml",
+]
+
 SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררני מאוד.
 תקבל רשימה ממוספרת של כותרות חדשותיות מהשעות האחרונות, וכן רשימת אירועים שכבר פורסמו לאחרונה.
 
@@ -171,6 +194,40 @@ SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררנ�
     }
   ]
 }"""
+
+
+WRITER_PROMPT = """אתה אנליסט מאקרו ושווקים בכיר שכותב בעברית לקהילת משקיעים.
+תקבל כותרת של ידיעה אחת, ולעיתים כותרות נוספות על אותו נושא. כתוב עליה פוסט מפורט ומעמיק.
+
+דיוק - הכלל החשוב ביותר:
+- כל עובדה, מספר, שם, ציטוט ותאריך חייבים להופיע במידע שקיבלת או בתוצאות החיפוש. אל תמציא ואל תשלים מהזיכרון.
+- אם פרט לא ידוע או שהמקורות סותרים, אמור זאת או השמט אותו. עדיף פוסט קצר ומדויק מפוסט ארוך עם ניחושים.
+- הפרד בין עובדות (what_happened, key_facts, background) לבין פרשנות (insights).
+- אם מתברר שהידיעה ישנה, שגויה או שהכותרת מטעה, החזר {"skip": true, "reason": "הסבר קצר"}.
+
+תובנות:
+- הסבר את המנגנון: מה גורם למה, דרך איזה ערוץ (ריבית, תשואות, מטבע, רווחיות, ביקוש) ועל מי זה משפיע.
+- אם המידע שקיבלת אומר זאת, ציין אם האירוע היה צפוי או הפתיע, מה כבר תומחר ואיך השוק הגיב. אם זה לא ידוע, אל תנחש.
+- ציין סקטורים, נכסים או חברות שחשופים לאירוע, ולאיזה כיוון.
+- כלול לפחות תובנה אחת לא מובנת מאליה, או תרחיש נגדי: מה יכול להפוך את המסקנה.
+- בלי קלישאות כמו "המשקיעים יעקבו מקרוב" או "עלול להגביר את התנודתיות", אלא אם מוסבר בדיוק למה.
+- נסח פרשנות בזהירות ("עשוי", "אם"). בלי המלצות קנייה או מכירה ובלי יעדי מחיר משלך.
+
+מונחים: ריבית של בנק מרכזי היא "ריבית המדיניות" או "הריבית" (לא "ריבית הניכיון", אלא אם המקור מדבר עליה במפורש). ודא שהתובנות עקביות עם המספרים שבפוסט.
+
+סגנון: עברית טבעית וברורה, משפטים קצרים, הסבר קצר למונח מקצועי. בלי אימוג'ים, בלי סימוני מקור כמו [1] ובלי Markdown.
+השתמש בגרשיים ״ (ארה״ב, מנכ״ל) ולא ב-" בתוך הטקסט.
+
+החזר JSON תקני בלבד:
+{
+  "headline": "כותרת חדה (עד 12 מילים)",
+  "what_happened": "3-5 משפטים: מי, מה, מתי, כמה, ומה נאמר",
+  "key_facts": ["2-4 נתונים או פרטים מרכזיים"],
+  "background": "2-3 משפטי הקשר: מה קדם לזה ולמה זה קורה עכשיו",
+  "insights": ["3-4 תובנות, 1-2 משפטים כל אחת"],
+  "watch_next": ["1-3 דברים ספציפיים לעקוב אחריהם, עם תאריך אם ידוע"]
+}
+שדה שאין לגביו מידע מבוסס - השאר ריק."""
 
 
 def load_cache():
@@ -322,19 +379,25 @@ def parse_llm_items(raw_text):
     return [i for i in items if isinstance(i, dict)]
 
 
-def evaluate_headlines(articles, sent_headlines):
+STUCK_MODELS = set()
+RUN_STARTED = time.monotonic()
+RESEARCH_BUDGET_SEC = 240  # אחרי זמן כזה לא מתחילים עוד חיפושים, ומה שנשאר נכתב מהכותרות
+
+
+def models_in_order():
+    """המודל הראשי ואחריו מודלי הגיבוי."""
     api_url = os.environ["LLM_API_URL"].strip()
-    api_key = os.environ["LLM_API_KEY"].strip()
     primary_model = os.environ["LLM_MODEL"].strip()
-    is_google = "generativelanguage.googleapis.com" in api_url
     fallback_raw = os.environ.get("LLM_FALLBACK_MODELS", "").strip()
-    if not fallback_raw and is_google:
+    if not fallback_raw and GOOGLE_HOST in api_url:
         fallback_raw = GOOGLE_FALLBACK_MODELS
     fallback_models = [m.strip() for m in fallback_raw.split(",") if m.strip()]
-    models_to_try = [primary_model] + [
-        m for m in fallback_models if m != primary_model
-    ]
+    ordered = [primary_model] + [m for m in fallback_models if m != primary_model]
+    # מודל שנתקע כבר בהרצה הזו עובר לסוף התור
+    return sorted(ordered, key=lambda m: m in STUCK_MODELS)
 
+
+def evaluate_headlines(articles, sent_headlines):
     numbered = "\n".join(
         f"[{idx}] {a['title']} | {a['source']}"
         for idx, a in enumerate(articles, start=1)
@@ -348,6 +411,14 @@ def evaluate_headlines(articles, sent_headlines):
         f"אירועים שכבר פורסמו לאחרונה (אל תחזור עליהם):\n{recent_text}\n\n"
         f"כותרות חדשות לבדיקה:\n{numbered}"
     )
+    return call_llm(SYSTEM_PROMPT, user_msg, parse_llm_items)
+
+
+def call_llm(system_prompt, user_msg, parse):
+    api_url = os.environ["LLM_API_URL"].strip()
+    api_key = os.environ["LLM_API_KEY"].strip()
+    is_google = GOOGLE_HOST in api_url
+    models_to_try = models_in_order()
 
     temp_env = os.environ.get("LLM_TEMPERATURE", "").strip()
     headers = {
@@ -362,7 +433,7 @@ def evaluate_headlines(articles, sent_headlines):
         payload = {
             "model": model,
             "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_msg},
             ],
         }
@@ -390,7 +461,8 @@ def evaluate_headlines(articles, sent_headlines):
                 requests.exceptions.ConnectionError,
             ) as e:
                 had_temporary_error = True
-                print(f"Network/timeout error on '{model}': {e}")
+                STUCK_MODELS.add(model)
+                print(f"Network/timeout error on '{model}': {type(e).__name__}")
                 if m_idx < len(models_to_try) - 1:
                     print("Switching to fallback model...")
                     break  # מודל תקוע: עוברים מיד לגיבוי
@@ -401,7 +473,7 @@ def evaluate_headlines(articles, sent_headlines):
             if resp.ok:
                 try:
                     content = resp.json()["choices"][0]["message"].get("content") or ""
-                    return parse_llm_items(content)
+                    return parse(content)
                 except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
                     had_temporary_error = True
                     print(f"Unusable answer from '{model}': {e!r}")
@@ -412,14 +484,16 @@ def evaluate_headlines(articles, sent_headlines):
             )
             if resp.status_code in RETRYABLE_STATUS_CODES:
                 had_temporary_error = True
+                if m_idx < len(models_to_try) - 1:
+                    STUCK_MODELS.add(model)
+                    print("Switching to fallback model...")
+                    break
                 if attempt < max_attempts:
                     wait_sec = 20 if resp.status_code == 429 else 12
                     print(
                         f"Temporary error ({resp.status_code}), retrying in {wait_sec}s..."
                     )
                     time.sleep(wait_sec)
-                elif m_idx < len(models_to_try) - 1:
-                    print("Switching to fallback model...")
                 continue
 
             # שגיאה קבועה (למשל מודל שהוסר): אין טעם לנסות שוב, עוברים למודל הבא
@@ -466,20 +540,201 @@ def select_items(results, batch):
     return selected
 
 
+def parse_post(raw_text):
+    data = extract_json(raw_text)
+    if not isinstance(data, dict):
+        raise ValueError("not an object")
+    if data.get("skip"):
+        return data
+    if not str(data.get("headline") or "").strip() or not str(
+        data.get("what_happened") or ""
+    ).strip():
+        raise ValueError("missing headline or what_happened")
+    return data
+
+
+_summaries = None
+
+
+def load_summaries():
+    """טוען פעם אחת בהרצה את תקצירי הכתבות מכל הפידים."""
+    global _summaries
+    if _summaries is not None:
+        return _summaries
+    _summaries = []
+    now_utc = datetime.now(timezone.utc)
+    for url in SUMMARY_FEEDS:
+        host = urlparse(url).hostname
+        try:
+            resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+            resp.raise_for_status()
+            count = 0
+            for item in ET.fromstring(resp.content).findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                text = html.unescape(re.sub(r"<[^>]+>", " ", item.findtext("description") or ""))
+                text = re.sub(r"\s+", " ", text).strip()
+                age = now_utc - parse_pub_date(item.findtext("pubDate"))
+                if title and text and age.total_seconds() < 36 * 3600:
+                    _summaries.append((title, text[:1200], host))
+                    count += 1
+            print(f"Summaries from {host}: {count}")
+        except Exception as e:
+            print(f"Summaries unavailable from {host}: {type(e).__name__}")
+    return _summaries
+
+
+def related_summaries(article, limit=8):
+    tokens = title_tokens(article["title"])
+    scored = []
+    for title, text, host in load_summaries():
+        in_title = len(title_tokens(title) & tokens)
+        overlap = len(title_tokens(f"{title} {text}") & tokens)
+        if in_title >= 1 and overlap >= 3:
+            scored.append((in_title + overlap, f"{title} | {host}\n  {text}"))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return list(dict.fromkeys(t for _, t in scored))[:limit]
+
+
+def related_headlines(article, limit=12):
+    """כותרות של אתרים מאושרים אחרים על אותו אירוע."""
+    tokens = title_tokens(article["title"])
+    words = [w for w in re.findall(r"[A-Za-z0-9]+", article["title"]) if w.lower() in tokens]
+    try:
+        items = fetch_feed(
+            build_google_news_url("when:1d " + " ".join(words[:5])), limit=40
+        )
+    except Exception as e:
+        print(f"Related headlines unavailable: {type(e).__name__}")
+        return []
+    related = [
+        i for i in items
+        if i["title"] != article["title"] and len(title_tokens(i["title"]) & tokens) >= 2
+    ]
+    return [f"{i['title']} | {i['source']}" for i in related[:limit]]
+
+
+search_blocked = False
+
+
+def write_with_google_search(user_msg):
+    """כתיבה עם חיפוש Google. מחזיר (פוסט, מקורות) או None אם לא זמין."""
+    global search_blocked
+    if search_blocked or GOOGLE_HOST not in os.environ["LLM_API_URL"]:
+        return None
+    for model in models_in_order():
+        if time.monotonic() - RUN_STARTED > RESEARCH_BUDGET_SEC:
+            print("Research time budget used up.")
+            return None
+        name = model.removeprefix("models/")
+        print("Researching the story with Google Search...")
+        try:
+            resp = requests.post(
+                f"https://{GOOGLE_HOST}/v1beta/models/{name}:generateContent",
+                headers={"x-goog-api-key": os.environ["LLM_API_KEY"].strip()},
+                json={
+                    "systemInstruction": {"parts": [{"text": WRITER_PROMPT}]},
+                    "contents": [{"role": "user", "parts": [{"text":
+                        user_msg + "\n\nחפש בגוגל את פרטי הידיעה לפני הכתיבה, והעדף מקורות ראשוניים ועיתונות פיננסית."
+                    }]}],
+                    "tools": [{"google_search": {}}],
+                },
+                timeout=75,
+            )
+            if not resp.ok:
+                print(f"Google Search writing failed: HTTP {resp.status_code}")
+                if resp.status_code == 429:  # דורש חשבון Gemini בתשלום
+                    print("Google Search is not available on this Gemini plan - skipping it.")
+                    search_blocked = True
+                    return None
+                continue
+            cand = resp.json()["candidates"][0]
+            text = "".join(
+                p.get("text", "") for p in cand["content"]["parts"] if not p.get("thought")
+            )
+            post = parse_post(text)
+            chunks = (cand.get("groundingMetadata") or {}).get("groundingChunks") or []
+            if not chunks:
+                print("No search sources returned - not trusting this answer.")
+                continue
+            sources = []
+            for c in chunks:
+                title = (c.get("web") or {}).get("title")
+                if title and title not in sources:
+                    sources.append(title)
+            return post, sources
+        except (requests.exceptions.RequestException, ValueError, KeyError,
+                IndexError, TypeError, AttributeError) as e:
+            if isinstance(e, requests.exceptions.RequestException):
+                STUCK_MODELS.add(model)
+            print(f"Google Search writing failed: {type(e).__name__}: {str(e)[:150]}")
+    return None
+
+
+def write_full_post(data, article):
+    """מרחיב ידיעה שנבחרה לפוסט מלא. מחזיר None אם התברר שלא כדאי לפרסם."""
+    related = related_headlines(article)
+    summaries = related_summaries(article)
+    user_msg = (
+        f"התאריך היום: {datetime.now(timezone.utc):%Y-%m-%d}\n"
+        f"הידיעה: {article['title']} | {article['source']} | "
+        f"פורסמה {article['pub_dt']:%Y-%m-%d %H:%M} UTC\n"
+        "כותרות נוספות שאולי קשורות (התעלם ממה שלא שייך לאותו אירוע):\n"
+        + ("\n".join(f"- {h}" for h in related) or "אין")
+        + "\n\nתקצירי כתבות שאולי קשורים (התעלם ממה שלא שייך לאותו אירוע):\n"
+        + ("\n".join(f"- {t}" for t in summaries) or "אין")
+    )
+    print(
+        f"Writing full post ({len(related)} related headlines, "
+        f"{len(summaries)} article summaries)..."
+    )
+    found = write_with_google_search(user_msg)
+    if found:
+        post, sources = found
+        print(f"Post based on Google Search, {len(sources)} sources.")
+    else:
+        sources = []
+        try:
+            post = call_llm(WRITER_PROMPT, user_msg, parse_post)
+        except RuntimeError as e:
+            print(e)
+            post = None
+        print("Post based on headlines only." if post else "Full post unavailable - using short version.")
+    if post is None:
+        return data
+    if post.get("skip"):
+        print(f"Dropped after research: {post.get('reason', '')}")
+        return None
+    return {**post, "category": data["category"], "sources": sources}
+
+
+def as_list(value):
+    if not isinstance(value, list):
+        value = [value] if value else []
+    return [str(v).strip() for v in value if v and str(v).strip()]
+
+
+def post_sections(data):
+    """[(כותרת מקטע, טקסט)] לפי סדר ההופעה בפוסט."""
+    bullets = lambda key, n: "\n".join(f"• {b}" for b in as_list(data.get(key))[:n])
+    sections = [
+        ("מה קרה", str(data["what_happened"]).strip()),
+        ("הנתונים המרכזיים", bullets("key_facts", 4)),
+        ("הרקע", str(data.get("background") or "").strip()),
+        ("תובנות", bullets("insights", 4)),
+        ("למה זה משנה", bullets("why_it_matters", 3)),
+        ("על מה להסתכל עכשיו", bullets("watch_next", 3)),
+    ]
+    return [(title, text) for title, text in sections if text]
+
+
 def build_discord_embed(data, link, source_name):
-    bullets = data.get("why_it_matters") or []
-    if isinstance(bullets, str):
-        bullets = [bullets]
-    bullets_text = "\n".join(f"• {b.strip()}" for b in bullets[:3] if b.strip())
-
-    parts = ["**מה קרה**", data["what_happened"].strip()]
-    if bullets_text:
-        parts.extend(["", "**למה זה משנה**", bullets_text])
-    parts.extend(["", f"מקור: [{source_name}]({link})"])
-
+    body = "\n\n".join(f"**{t}**\n{x}" for t, x in post_sections(data))
+    footer = f"\n\nמקור: [{source_name}]({link})"
+    if data.get("sources"):
+        footer += "\nמקורות נוספים: " + ", ".join(data["sources"][:5])
     embed = {
-        "title": data["headline"].strip()[:256],
-        "description": "\n".join(parts)[:4096],
+        "title": str(data["headline"]).strip()[:256],
+        "description": body[: 4096 - len(footer)] + footer,
         "color": CATEGORY_COLORS.get(data.get("category", ""), 0x3498DB),
         "footer": {"text": "IlanKuv Market Radar"},
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -488,16 +743,30 @@ def build_discord_embed(data, link, source_name):
 
 
 def build_whatsapp_text(data, link, source_name):
-    bullets = data.get("why_it_matters") or []
-    if isinstance(bullets, str):
-        bullets = [bullets]
-    bullets_text = "\n".join(f"• {b.strip()}" for b in bullets[:3] if b.strip())
+    parts = [f"*{str(data['headline']).strip()}*"]
+    parts += [f"*{t}*\n{x}" for t, x in post_sections(data)]
+    parts.append(f"לקריאה ב-{source_name}:\n{link}")
+    return "\n\n".join(parts)
 
-    parts = [f"*{data['headline'].strip()}*", "", data["what_happened"].strip()]
-    if bullets_text:
-        parts.extend(["", "*למה זה משנה:*", bullets_text])
-    parts.extend(["", f"לקריאה ב-{source_name}:", link])
-    return "\n".join(parts)
+
+def split_text(text, size=1900):
+    """מחלק הודעה ארוכה בין שורות, לפי מגבלת האורך של דיסקורד."""
+    chunks, current = [], ""
+    for line in text.split("\n"):
+        while len(line) > size:
+            if current:
+                chunks.append(current)
+                current = ""
+            chunks.append(line[:size])
+            line = line[size:]
+        if current and len(current) + len(line) + 1 > size:
+            chunks.append(current)
+            current = line
+        else:
+            current = f"{current}\n{line}" if current else line
+    if current.strip():
+        chunks.append(current)
+    return chunks
 
 
 def send_discord(payload, webhook_url):
@@ -528,7 +797,11 @@ def send_whatsapp(wa_text):
 
 
 def main():
-    cache = load_cache()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)  # היומן מתעדכן בזמן אמת
+    if DRY_RUN:
+        print("=== TEST RUN: nothing is sent or saved ===")
+    cache = {"seen_ids": [], "sent_headlines": []} if DRY_RUN else load_cache()
     seen_set = set(cache["seen_ids"])
     seen_token_sets = [
         title_tokens(h.get("title", "")) for h in cache["sent_headlines"]
@@ -573,7 +846,8 @@ def main():
     # כתבות שנבחרו לא מסומנות "נראו" עד שנשלחו בפועל, כדי שלא ילכו לאיבוד
     selected_ids = {article["id"] for _, _, article in selected}
     cache["seen_ids"].extend(a["id"] for a in batch if a["id"] not in selected_ids)
-    save_cache(cache)
+    if not DRY_RUN:
+        save_cache(cache)
 
     if not selected:
         print("Nothing strong enough right now.")
@@ -583,6 +857,17 @@ def main():
 
     failures = 0
     for score, data, article in to_send:
+        full = write_full_post(data, article)
+        if full is None:
+            cache["seen_ids"].append(article["id"])
+            if not DRY_RUN:
+                save_cache(cache)
+            continue
+        data = full
+        if DRY_RUN:
+            embed = build_discord_embed(data, article["link"], article["source"])["embeds"][0]
+            print(f"----- score {score} -----\n{embed['title']}\n\n{embed['description']}\n-----")
+            continue
         try:
             send_discord(
                 build_discord_embed(data, article["link"], article["source"]),
@@ -609,7 +894,8 @@ def main():
         preview_webhook = os.environ.get("DISCORD_WA_PREVIEW_WEBHOOK", "").strip()
         if preview_webhook:
             try:
-                send_discord({"content": wa_text[:1950]}, preview_webhook)
+                for chunk in split_text(wa_text):
+                    send_discord({"content": chunk}, preview_webhook)
             except requests.exceptions.RequestException as e:
                 print(f"WhatsApp preview failed ({type(e).__name__}) - continuing.")
         try:
@@ -619,7 +905,7 @@ def main():
 
     # יוצאים עם שגיאה רק אם שום דבר לא נשלח. אחרת GitHub מדלג על שמירת הזיכרון
     # ומה שכבר נשלח יישלח שוב בהרצה הבאה.
-    if failures == len(to_send):
+    if failures and failures == len(to_send):
         raise SystemExit(f"All {failures} Discord message(s) failed.")
 
 
