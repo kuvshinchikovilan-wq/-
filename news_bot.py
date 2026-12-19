@@ -61,6 +61,7 @@ CATEGORY_COLORS = {
     "macro": 0xE67E22,         # כתום - בנקים מרכזיים ומאקרו
     "deals": 0x00B8D9,         # כחול-טורקיז - עסקאות ושרשרת אספקה
     "infra": 0x9B59B6,         # סגול - תשתיות, דאטה סנטרים ואנרגיה
+    "breaking": 0xFF0000,      # אדום בוהק - אירוע מתפרץ
     "credit": 0x2ECC71,        # ירוק - אשראי, חוב ואירועי שוק חריגים
 }
 
@@ -81,6 +82,14 @@ def build_google_news_url(query):
 # גוגל מתעלם מסוף החיפוש כשיש בו יותר מכ-32 מילים, ולכן החיפושים קצרים
 # והגבלת הזמן (when:12h) נמצאת בהתחלה.
 RSS_FEEDS = [
+    # חדשות מתפרצות: תנועות חדות בשוק
+    build_google_news_url(
+        'when:12h ("trading halted" OR "circuit breaker" OR "stocks plunge" OR "stocks tumble" OR "stocks surge" OR "market crash" OR selloff OR "emergency meeting" OR "emergency rate")'
+    ),
+    # חדשות מתפרצות: אירועים ביטחוניים, סייבר ואסונות שמשפיעים על השווקים
+    build_google_news_url(
+        'when:12h (cyberattack OR earthquake OR missile OR airstrike OR invasion OR ceasefire OR explosion OR coup OR "state of emergency") (markets OR stocks OR oil OR economy OR investors)'
+    ),
     # כסף חכם
     build_google_news_url(
         'when:12h ("Michael Burry" OR "Bill Ackman" OR "Warren Buffett" OR "Berkshire Hathaway" OR "Stanley Druckenmiller" OR "David Tepper" OR "Ken Griffin" OR "Ray Dalio")'
@@ -153,6 +162,7 @@ SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררנ�
 - deals: הסכמי אספקה, מיזוגים ורכישות במיליארדים, שינוי משמעותי ב-CapEx או עדכון תחזית (Guidance) רוחבי.
 - infra: הקפאה, עיכוב או ביטול של דאטה סנטרים, בעיות רשת חשמל, חוזי אנרגיה/גרעין, סחורות, נפט וגיאופוליטיקה פיזית.
 - credit: אירועי אשראי, שוק האג"ח/חוב ריבוני, פשיטות רגל גדולות, כשלים בבנקים, הורדות דירוג מהותיות או IPO ענק.
+- breaking: אירוע מתפרץ שמשפיע על השווקים - מלחמה או הסלמה, מתקפת סייבר, אסון גדול, עצירת מסחר או תנועה חדה וחריגה במדדים. אירוע ביטחוני או אסון בלי השפעה ממשית על השווקים - לא לכלול.
 
 חובה לפסול (לא לכלול ברשימה):
 - כתבות דעה, תחזיות שבועיות, המלצות קנייה/מכירה, קליקבייט ("3 מניות לקנות") או סיכומי מסחר יומיים שגרתיים.
@@ -183,7 +193,7 @@ SYSTEM_PROMPT = """אתה עורך חדשות שוק הון חריף ובררנ�
   "items": [
     {
       "article_index": 1,
-      "category": "smart_money | politics_reg | macro | deals | infra | credit",
+      "category": "smart_money | politics_reg | macro | deals | infra | credit | breaking",
       "impact_score": 8,
       "headline": "כותרת חדה וקצרה בעברית (עד 10-12 מילים)",
       "what_happened": "1-2 משפטים עובדתיים בלבד על מה דווח",
