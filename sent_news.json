@@ -58,7 +58,10 @@
     "706038cd39a9",
     "d18af329b2a0",
     "d62529876895",
-    "a48f7a95a48b"
+    "a48f7a95a48b",
+    "52f8c573e810",
+    "9a8ca6d0cdb8",
+    "2a27308c4943"
   ],
   "sent_headlines": [
     {
@@ -80,6 +83,11 @@
       "title": "אמזון מתכננת להשקיע בפרויקט כורים גרעיניים של ויסטרה בפנסילבניה | Amazon Plans to Back Vistra Nuclear Project in Pennsylvania",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxON1M1SXYwQkx3RmlhY3gwYXMzY2g0ZXR2TjRhbWxxVkpnSlZpUW5LTlhBSjc3UmRwSEZCc1VtQVRZeFQxSGh0VC11Z05rNmNtRjM5b05fTzFRZHBCM0ZCY3o1RG1iTkZjS2JDdUtsSG96cl9FNnZUal9VT1dZcXZxck1zd0JGcGhBc3E3UW5GZ0o1emRoNGR6QmI5bWtnQWR4LXFUaDkwa2hnM2Y4UXpB?oc=5",
       "sent_at": "2026-12-19T14:21:45.104597+00:00"
+    },
+    {
+      "title": "איראן הרחיבה את התקיפות מעבר למצר הורמוז ומאיימת על אספקת הנפט | Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbmNNdEJmV1VhTzFBTjNhSS1GOVdCcmdiV0V6OTF1S3ZFZUE1UWw0ZGs1Ulk2dWxzOGp3Zi10X3ZLNzhoMzNDTTZLdXBXamV3UWVXcldxQW9ESl9TSUxMOUp3eWtFaTIxTmR5UmJjMmhQWEpRRzFBY1ZDejh4MG93X2ZtVFVva0drY0wzU3dxMnJNVUhDWnc?oc=5",
+      "sent_at": "2026-12-19T14:51:28.225185+00:00"
     }
   ]
 }
