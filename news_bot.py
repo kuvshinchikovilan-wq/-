@@ -54,16 +54,8 @@ TRUSTED_DOMAINS |= {
 GOOGLE_HOST = "generativelanguage.googleapis.com"
 GOOGLE_FALLBACK_MODELS = "gemini-3.6-flash,gemini-3.5-flash-lite"
 
-# צבע הפס בצד בדיסקורד (שדה הקטגוריה לא מוצג כטקסט בפוסט)
-CATEGORY_COLORS = {
-    "smart_money": 0xF1C40F,   # זהב - כסף חכם ודמויות מפתח
-    "politics_reg": 0xE74C3C,  # אדום - פוליטיקאים, ממשל ורגולציה
-    "macro": 0xE67E22,         # כתום - בנקים מרכזיים ומאקרו
-    "deals": 0x00B8D9,         # כחול-טורקיז - עסקאות ושרשרת אספקה
-    "infra": 0x9B59B6,         # סגול - תשתיות, דאטה סנטרים ואנרגיה
-    "breaking": 0xFF0000,      # אדום בוהק - אירוע מתפרץ
-    "credit": 0x2ECC71,        # ירוק - אשראי, חוב ואירועי שוק חריגים
-}
+# החתימה בסוף כל פוסט
+SIGNATURE = "Ilan VIP"
 
 STOPWORDS = {
     "the", "a", "an", "to", "of", "in", "on", "for", "and", "or", "as",
@@ -224,6 +216,8 @@ WRITER_PROMPT = """אתה אנליסט מאקרו ושווקים בכיר שכו
 - נסח פרשנות בזהירות ("עשוי", "אם"). בלי המלצות קנייה או מכירה ובלי יעדי מחיר משלך.
 
 מונחים: ריבית של בנק מרכזי היא "ריבית המדיניות" או "הריבית" (לא "ריבית הניכיון", אלא אם המקור מדבר עליה במפורש). ודא שהתובנות עקביות עם המספרים שבפוסט.
+
+אורך: כל הטקסט יחד עד 1,600 תווים, כדי שהפוסט ייכנס להודעה אחת.
 
 סגנון: עברית טבעית וברורה, משפטים קצרים, הסבר קצר למונח מקצועי. בלי אימוג'ים, בלי סימוני מקור כמו [1] ובלי Markdown.
 השתמש בגרשיים ״ (ארה״ב, מנכ״ל) ולא ב-" בתוך הטקסט.
@@ -737,29 +731,15 @@ def post_sections(data):
     return [(title, text) for title, text in sections if text]
 
 
-def build_discord_embed(data, link, source_name):
-    body = "\n\n".join(f"**{t}**\n{x}" for t, x in post_sections(data))
-    footer = f"\n\nמקור: [{source_name}]({link})"
-    if data.get("sources"):
-        footer += "\nמקורות נוספים: " + ", ".join(data["sources"][:5])
-    embed = {
-        "title": str(data["headline"]).strip()[:256],
-        "description": body[: 4096 - len(footer)] + footer,
-        "color": CATEGORY_COLORS.get(data.get("category", ""), 0x3498DB),
-        "footer": {"text": "IlanKuv Market Radar"},
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-    }
-    return {"embeds": [embed]}
-
-
-def build_whatsapp_text(data, link, source_name):
+def build_post_text(data, source_name):
+    """טקסט אחד לדיסקורד ולוואטסאפ. כוכבית אחת = הדגשה בוואטסאפ."""
     parts = [f"*{str(data['headline']).strip()}*"]
     parts += [f"*{t}*\n{x}" for t, x in post_sections(data)]
-    parts.append(f"לקריאה ב-{source_name}:\n{link}")
+    parts.append(f"מקור: {source_name}\n\n*{SIGNATURE}*")
     return "\n\n".join(parts)
 
 
-def split_text(text, size=1900):
+def split_text(text, size=1990):
     """מחלק הודעה ארוכה בין שורות, לפי מגבלת האורך של דיסקורד."""
     chunks, current = [], ""
     for line in text.split("\n"):
@@ -784,6 +764,26 @@ def send_discord(payload, webhook_url):
     if not resp.ok:
         print(f"Discord error {resp.status_code}: {resp.text[:500]}")
         resp.raise_for_status()
+
+
+def send_discord_post(text, webhook_url, link=None):
+    """שולח הודעת טקסט רגילה, שאפשר להעתיק מהטלפון."""
+    chunks = split_text(text)
+    if link:  # בהודעה נפרדת, כדי שהקישור הארוך לא ייכנס להעתקה
+        chunks.append(f"[לכתבה המקורית]({link})")
+    for i, chunk in enumerate(chunks):
+        payload = {
+            "content": chunk,
+            "flags": 4,  # בלי תצוגה מקדימה של קישורים
+            "allowed_mentions": {"parse": []},
+        }
+        try:
+            send_discord(payload, webhook_url)
+        except requests.exceptions.RequestException as e:
+            if i == 0:
+                raise
+            # החלק הראשון כבר נשלח, ולכן לא מסמנים ככישלון (זה היה גורם לכפילות)
+            print(f"Discord part {i + 1} failed ({type(e).__name__}) - continuing.")
 
 
 def send_whatsapp(wa_text):
@@ -874,14 +874,13 @@ def main():
                 save_cache(cache)
             continue
         data = full
+        post_text = build_post_text(data, article["source"])
         if DRY_RUN:
-            embed = build_discord_embed(data, article["link"], article["source"])["embeds"][0]
-            print(f"----- score {score} -----\n{embed['title']}\n\n{embed['description']}\n-----")
+            print(f"----- score {score}, {len(post_text)} chars -----\n{post_text}\n-----")
             continue
         try:
-            send_discord(
-                build_discord_embed(data, article["link"], article["source"]),
-                os.environ["DISCORD_NEWS_WEBHOOK"],
+            send_discord_post(
+                post_text, os.environ["DISCORD_NEWS_WEBHOOK"], article["link"]
             )
         except requests.exceptions.RequestException as e:
             failures += 1
@@ -900,16 +899,14 @@ def main():
         )
         save_cache(cache)
 
-        wa_text = build_whatsapp_text(data, article["link"], article["source"])
         preview_webhook = os.environ.get("DISCORD_WA_PREVIEW_WEBHOOK", "").strip()
         if preview_webhook:
             try:
-                for chunk in split_text(wa_text):
-                    send_discord({"content": chunk}, preview_webhook)
+                send_discord_post(post_text, preview_webhook)
             except requests.exceptions.RequestException as e:
                 print(f"WhatsApp preview failed ({type(e).__name__}) - continuing.")
         try:
-            send_whatsapp(wa_text)
+            send_whatsapp(post_text)
         except requests.exceptions.RequestException as e:
             print(f"WhatsApp send failed ({type(e).__name__}) - continuing.")
 
