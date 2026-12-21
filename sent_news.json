@@ -173,7 +173,9 @@
     "b496cc931501",
     "7a9775ffa60c",
     "89b934a5b3e1",
-    "5e1bfb771026"
+    "5e1bfb771026",
+    "3ea30c93815f",
+    "0e87cfc372e9"
   ],
   "sent_headlines": [
     {
@@ -230,6 +232,11 @@
       "title": "קריסה חלקית במרכז הנתונים של אן-סקייל בהיקף 45 מיליארד דולר | Nscale’s $45bn data centre suffered partial collapse days before work halt",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbmlObVdiOFhQVVV6bUF1Sk11STg0cllzdDlzWmxrWVlqOXZCdGRpSWM0cmM4a2lnT0VXZnhXcWlHWUdsX3IyQno1d3V2UzJnMlRja1dRaFd6ZWVod1R4MGJxNXplWEhCNGw0eVh6THdNVmlYQkJzbnMwYThCWDN4MTdDTHQ?oc=5",
       "sent_at": "2026-12-21T06:22:34.889500+00:00"
+    },
+    {
+      "title": "האיחוד האירופי בוחן את עסקת הענק של אנבידיה ו-Hugging Face | EU Officials Set to Review Nvidia’s $13 Billion Hugging Face Deal",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZlpidzhSSm5NX2FEbWJRd3NCNUNPRUFWZG1QWUpqb25Zb1E4RlRIOU1mOW5KZ1BSOHJXeTBFNjlseFZEYUZOYTRnWUgtd2steUE2V3dNb2xTSFdBdXo3ZEJoQkF3UUN1Q3Nhb1dFY2tRRUxzMmdob0tySHJsM2I2N25vcG5yRURsOUpfQWlsVV84dnl1ZC1oclZ0eXdoODNHZmZB?oc=5",
+      "sent_at": "2026-12-21T14:07:01.368457+00:00"
     }
   ]
 }
