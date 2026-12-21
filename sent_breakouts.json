@@ -1,28 +1,16 @@
 {
-  "date": "2026-12-18",
-  "week": "2026-W50",
+  "date": "2026-12-21",
+  "week": "2026-W51",
   "daily": [
-    "AFRM",
-    "ANET",
-    "APP",
-    "CSCO",
     "CVNA",
-    "DUOL",
-    "FTNT",
     "META",
-    "PANW",
     "PLTR",
+    "RBLX",
     "RDDT",
-    "RGTI"
+    "RIVN"
   ],
   "weekly": [
-    "ANET",
-    "APP",
-    "AVGO",
-    "CSCO",
     "CVNA",
-    "DUOL",
-    "MPWR",
-    "PANW"
+    "RBLX"
   ]
 }
