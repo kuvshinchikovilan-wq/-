@@ -141,7 +141,9 @@
     "15626dde8db7",
     "c555534b8684",
     "b104ced389cf",
-    "a6e84c7a07be"
+    "a6e84c7a07be",
+    "11ae60799a4c",
+    "219a14368520"
   ],
   "sent_headlines": [
     {
@@ -193,6 +195,11 @@
       "title": "הסנאט בארה״ב אישר חוקי פיקוח קשיחים על יצוא שבבים | Senate approves chip export control bills amid Nvidia scandal, sends to House",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSlBMeVdRTERMd1AtVnJTMEFlSHJ3Z0JwOFo2bGhMby11V0xtUWtzSzZ3UGxiT0pBVVlfc045d19sakEtaVZXb2RKNDIwcmFIVVpZZE9XRjFuVXo0QzJzaDZPUzRnMzdQaThyeHAwUFRncUZNNWkycjJXT0x6dkxhQ21QYVU1ZFlPaTR5ckFvRWlWNkkydEt1a01HRmphZ9IBowFBVV95cUxORGNHUkhkZXl1aWZzYW9WNFlIdlF0bGwtMFQwT1Q2OUp5R3RLQjk1WUtxck9fcG85enA1UFpPRUJYM2pSOW9fSzdpbDhYWU5tQ0lQc08xVzEwOEF6eDZLTHQzekJoZXE4a0RhOFZSZWNHTEN1RGFQVXNYUXphQzJxRHFRbmx2eGZHTFhybE84YmhadHlPWGZkSEZJemVPUDFxRjVn?oc=5",
       "sent_at": "2026-12-20T18:08:26.106449+00:00"
+    },
+    {
+      "title": "קריסה חלקית במרכז הנתונים של אן-סקייל בהיקף 45 מיליארד דולר | Nscale’s $45bn data centre suffered partial collapse days before work halt",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbmlObVdiOFhQVVV6bUF1Sk11STg0cllzdDlzWmxrWVlqOXZCdGRpSWM0cmM4a2lnT0VXZnhXcWlHWUdsX3IyQno1d3V2UzJnMlRja1dRaFd6ZWVod1R4MGJxNXplWEhCNGw0eVh6THdNVmlYQkJzbnMwYThCWDN4MTdDTHQ?oc=5",
+      "sent_at": "2026-12-21T06:22:34.889500+00:00"
     }
   ]
 }
