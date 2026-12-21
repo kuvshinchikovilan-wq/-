@@ -176,7 +176,9 @@
     "5e1bfb771026",
     "3ea30c93815f",
     "0e87cfc372e9",
-    "a2411bd63ea3"
+    "a2411bd63ea3",
+    "78d3fee6e40c",
+    "cbdb00a00f68"
   ],
   "sent_headlines": [
     {
@@ -238,6 +240,11 @@
       "title": "האיחוד האירופי בוחן את עסקת הענק של אנבידיה ו-Hugging Face | EU Officials Set to Review Nvidia’s $13 Billion Hugging Face Deal",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZlpidzhSSm5NX2FEbWJRd3NCNUNPRUFWZG1QWUpqb25Zb1E4RlRIOU1mOW5KZ1BSOHJXeTBFNjlseFZEYUZOYTRnWUgtd2steUE2V3dNb2xTSFdBdXo3ZEJoQkF3UUN1Q3Nhb1dFY2tRRUxzMmdob0tySHJsM2I2N25vcG5yRURsOUpfQWlsVV84dnl1ZC1oclZ0eXdoODNHZmZB?oc=5",
       "sent_at": "2026-12-21T14:07:01.368457+00:00"
+    },
+    {
+      "title": "סין מאיימת בצעדי נגד בעקבות אישור חוקי הגבלת שבבי הבינה המלאכותית בארה״ב | China threatens measures against US laws to restrict AI chip exports",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Bel9pQm1wcDE5UzVkbTNOdjd3RlM3aENfc29HY0F6WWJEcDFVTUtlOFJiWWJNQWpXZjZXR0Y4WTFIX0ttcEFHbXowX0V1TGlPVllGTTNlbFdNcnc?oc=5",
+      "sent_at": "2026-12-21T14:37:40.577792+00:00"
     }
   ]
 }
