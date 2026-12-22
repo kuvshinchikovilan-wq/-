@@ -291,7 +291,8 @@
     "805d1c6630e6",
     "4cbf63127ac7",
     "5b2f9589c88e",
-    "c6d455092577"
+    "c6d455092577",
+    "238d9bf49e03"
   ],
   "sent_headlines": [
     {
@@ -388,6 +389,11 @@
       "title": "הקונגרס אישר הגבלות ייצוא חדשות על שבבים וציוד ייצור | The Morning Risk Report: Congress Passes Chip Export Controls",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWE9CZ3FBSkhzcGNJM3dZb0VUZWVNSWlQRzVuTTdkanBJanJiRFR3S2JPNnlLMFZkZUl3ZTdsRlFWemFGTVNQQlBnMkJiSUI5Szd6NmwxbW1oVWVhakRKblVMOXJkSGlkQWUwQXNtMHJ4YmNtU2laZXhQNTJ4UHhMc1NKVzVYcS12MzkweDlEanFoU1F6N0dHbFItYm10ZThCUVh3Rks3WXRiak9oS3ZsUFRvVQ?oc=5",
       "sent_at": "2026-12-22T12:51:18.349370+00:00"
+    },
+    {
+      "title": "מניות השבבים יורדות בעקבות אישור חוק ההגבלות על ייצוא לסין | Nvidia, AMD, and Other AI Stocks Fall After Congress Passes Chip Export Bill",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS3JFZjlYc1NmRUxUQTktWUVrb3pnRWkyQkZpM2YwOEhYOVFGUkdkcFJpQk1NS3RiMHBfUGhSV1V4eWJEZEhlbEJCNzV6WVEwc3ZmbjBDWWZzR0Via3Bqc1dUdnlpNm5GRk00T3VpRDRzSDcxSEk2dHZ4SXVCajZqbkF4SWJTMUNRdEdVdVNiSzM0ZTZCdFAyaDhDNks?oc=5",
+      "sent_at": "2026-12-22T15:54:20.071273+00:00"
     }
   ]
 }
