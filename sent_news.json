@@ -214,7 +214,28 @@
     "c9a91722a7a7",
     "1ce63d0c2492",
     "e57bf0a67eda",
-    "bb7143194501"
+    "bb7143194501",
+    "e74a3b83606d",
+    "726d53b73a7f",
+    "6df075074d87",
+    "c00cc331cfe0",
+    "18ce4b934e5f",
+    "dae06a7bcb22",
+    "4646a09bc343",
+    "11467798f7c0",
+    "7e1f3ae11730",
+    "1e4cfa6ec9fe",
+    "7fd010aaef78",
+    "4812e4a520d9",
+    "a8e325c26ef0",
+    "93921d0e4300",
+    "d373617476c8",
+    "e4a47b7a1945",
+    "3036741b0a56",
+    "6372d0f638e9",
+    "733efb8188c9",
+    "fb8007dfe25b",
+    "2fa660980d02"
   ],
   "sent_headlines": [
     {
@@ -281,6 +302,16 @@
       "title": "סין מאיימת בצעדי נגד בעקבות אישור חוקי הגבלת שבבי הבינה המלאכותית בארה״ב | China threatens measures against US laws to restrict AI chip exports",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Bel9pQm1wcDE5UzVkbTNOdjd3RlM3aENfc29HY0F6WWJEcDFVTUtlOFJiWWJNQWpXZjZXR0Y4WTFIX0ttcEFHbXowX0V1TGlPVllGTTNlbFdNcnc?oc=5",
       "sent_at": "2026-12-21T14:37:40.577792+00:00"
+    },
+    {
+      "title": "רשות הפיצוח האמריקאית תובעת את רובלוקס והמנכ״ל בגין בטיחות ילדים | FTC sues Roblox, CEO over child safety and privacy",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQd2JkU0JDNDJOWk5pcTg5NjZ0N1RYcnAzYkJMb1NQcmFBdGMxZjdfWjY3dzVkMmtOcTdjM3NtemF1eUY4RHM0U3F0QmxGYk4zeG1rZHM1d2NMX0FyY0ZEYlN4cjhkTzNMTkF6QkpVclZiQWJtVlY3R2Q5NzJ4dzFDOVd6czZHZXZacVVzSHpMUDlEdG1iajdwSWJONDBjZXFDU0lv?oc=5",
+      "sent_at": "2026-12-22T05:08:47.200055+00:00"
+    },
+    {
+      "title": "משרד המסחר בארצות הברית נערך לחסום גישת חברות סיניות לענן | Commerce Readies Rule to Bar Chinese Firms From US Cloud Access",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRE1JczlZY20zT1UxWlFkUVdwZDBHWGo4YldWdjBRS2VxejdYdjZubS0zRHFfSFpVeFA1VXBGWllKZ3lLbTVqNnBQZ21zRUtRejJfTTd1NHl4aW53ajJHbGZ1UVVxeUFybW9Ha0Z5N19IT3p1WVQ4NVJxWG5BcDZ2anRWUndzSEdwMlgtVWZSYjJLRVM1czhwcVF6MHRwaXhGWE9NVmxhdUdwOFA0czVwQ1RqTmM?oc=5",
+      "sent_at": "2026-12-22T05:08:51.918754+00:00"
     }
   ]
 }
