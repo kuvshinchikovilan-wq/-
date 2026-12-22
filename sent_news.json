@@ -238,7 +238,9 @@
     "2fa660980d02",
     "eb8f89187f9c",
     "dc936f71dded",
-    "c9a26b4ba8e9"
+    "c9a26b4ba8e9",
+    "41caad550a9f",
+    "326fbc0fcdab"
   ],
   "sent_headlines": [
     {
@@ -315,6 +317,11 @@
       "title": "משרד המסחר בארצות הברית נערך לחסום גישת חברות סיניות לענן | Commerce Readies Rule to Bar Chinese Firms From US Cloud Access",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRE1JczlZY20zT1UxWlFkUVdwZDBHWGo4YldWdjBRS2VxejdYdjZubS0zRHFfSFpVeFA1VXBGWllKZ3lLbTVqNnBQZ21zRUtRejJfTTd1NHl4aW53ajJHbGZ1UVVxeUFybW9Ha0Z5N19IT3p1WVQ4NVJxWG5BcDZ2anRWUndzSEdwMlgtVWZSYjJLRVM1czhwcVF6MHRwaXhGWE9NVmxhdUdwOFA0czVwQ1RqTmM?oc=5",
       "sent_at": "2026-12-22T05:08:51.918754+00:00"
+    },
+    {
+      "title": "בית הנבחרים בארה״ב אישר פה אחד החמרת הגבלות יצוא שבבים לסין | House Unanimously Votes to Tighten Chip Export Restrictions",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE42UnZCbTNOeW5WdkpxN1JpM2RiT3B3MnIxazFHZjhnVFNYc2xjYWlkd2I4eTNRSTY2eDNhM0lOdjVUZ0w2ak1zUzhIV094U1hzU2NsX2k2QzlfWXp3eTBjNVBOMVlLMXIxLVdjLU9sOHJxdldfb0Y5Y3VjdllJUQ?oc=5",
+      "sent_at": "2026-12-22T05:37:19.344144+00:00"
     }
   ]
 }
