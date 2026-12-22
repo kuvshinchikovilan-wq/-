@@ -5,11 +5,16 @@
     "AMD",
     "AXP",
     "BLK",
+    "CEG",
     "ISRG",
     "JPM",
+    "MS",
     "MSFT",
     "QCOM",
+    "SBUX",
+    "TSLA",
     "VRTX",
-    "WMT"
+    "WMT",
+    "XOM"
   ]
 }
