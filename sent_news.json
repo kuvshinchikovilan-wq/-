@@ -356,7 +356,9 @@
     "757f95967bf6",
     "9d07120f0fde",
     "41debb32ad0f",
-    "b0d45a7ca60d"
+    "b0d45a7ca60d",
+    "25b9bc27ed4e",
+    "ed1b0d069195"
   ],
   "sent_headlines": [
     {
@@ -473,6 +475,11 @@
       "title": "ארה״ב אוסרת על כניסת מכוניות סיניות למשך חמש עשרה שנים | US bans Chinese cars for 15 years despite global shift to electric vehicles",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWHl6TWU2RXdZSkJCTmNvR05YREF5b1VwOUtfZFhscnY3ZWp0UV8tV1ZjbTAtSzYwZ3FTZ3MzZGR0OVBrS050NVVrVkw4TGpFY2JIdml6OE5FWG5fY1RpWGE3SmdUdnpGTUJEN0tCWXFVZ21tZnJfakoxZ3ZBenlJT0NlVWhRaHNaVXduSUI1MA?oc=5",
       "sent_at": "2026-12-22T21:21:30.885380+00:00"
+    },
+    {
+      "title": "קריאה לעצירת חיבורי מרכזי נתונים לרשת החשמל בארצות הברית | Biggest US Grid Watchdog Calls for Halt to Data Center Hookups",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQV0lQb1p3eXNCbURxTS1SQUlfWTNPXzdqaUNTdWQyTlVYc1EzODN0MklqYll6QkpIbnZ1T2FxOWkxM0tqVUJSVklxNTdKMmVXUHc0YURnWjNnX3IzZjR6Ujdxd3lDODlwNGxpRUl5ZUVkVTJXVDJYOHRiSkFadVVnWjZDT29rZzJEV1h0TkpYcUZ3alFlT1N1dVQ0bndCWjVuS1pBYjRIU19ZMUU0Z3d1b2Zkbw?oc=5",
+      "sent_at": "2026-12-23T05:36:04.954309+00:00"
     }
   ]
 }
