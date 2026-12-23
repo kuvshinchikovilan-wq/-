@@ -462,14 +462,10 @@
     "402fc588da5b",
     "ea1cd5c66850",
     "958ea1f2533f",
-    "f94ade706c10"
+    "f94ade706c10",
+    "770874b97ca1"
   ],
   "sent_headlines": [
-    {
-      "title": "לוטניק מגביר את הלחץ על אנבידיה סביב פרשת הברחת השבבים | Lutnick Points Fingers, Intensifies Pressure on Nvidia Over Chip Smuggling",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEpxTWVfMTFfUFpmY2tKeDZxcjFNeHRtU08wT0FXSkZaQ3VJVWppdF9oWmJSZEdaSEo0bzBBZjEwUU9raW9wN3Q5blQ5RVZ2a3QxUHZfYnNGbENQRzJET3VtMjRTNmVZRHJIME0xMU5VY1FGMFE3aXhmbmp3SVNqVkZCaVpncFFYdjlxMTJrNy1waWtVX3ltOVpBcG5fX2tl?oc=5",
-      "sent_at": "2026-12-19T14:21:29.476519+00:00"
-    },
     {
       "title": "אמזון מתכננת להשקיע בפרויקט כורים גרעיניים של ויסטרה בפנסילבניה | Amazon Plans to Back Vistra Nuclear Project in Pennsylvania",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxON1M1SXYwQkx3RmlhY3gwYXMzY2g0ZXR2TjRhbWxxVkpnSlZpUW5LTlhBSjc3UmRwSEZCc1VtQVRZeFQxSGh0VC11Z05rNmNtRjM5b05fTzFRZHBCM0ZCY3o1RG1iTkZjS2JDdUtsSG96cl9FNnZUal9VT1dZcXZxck1zd0JGcGhBc3E3UW5GZ0o1emRoNGR6QmI5bWtnQWR4LXFUaDkwa2hnM2Y4UXpB?oc=5",
@@ -614,6 +610,11 @@
       "title": "הפדרל ריזרב עשוי להעלות ריבית בינואר לראשונה זה 21 שנה | The Fed Is Poised for Its First January Rate Hike in 21 Years",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTXNsZTF5ZEZ2QVZrb05ZaGhLY2dFdVZTdVg3OUtzNXpsMUVyeXJacGxZdVJmZ1NRX3B2ZXVoYnVRdUduazlkN1paU3doNzdBVkZ5NmJCRk1mZ3RYQkMyd1NObjB2eS1mSmJPOHp5NGdmS2E3WXdPdWlnUmhNUHpoUGhMcjVkalVwSlRTZg?oc=5",
       "sent_at": "2026-12-23T17:52:41.973822+00:00"
+    },
+    {
+      "title": "ארה״ב וסין האריכו את שביתת הנשק המסחרית בשש חודשים | Bessent and Greer announce six-month extension of U.S.-China trade truce",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUjRtUk1sNm1rSnM0MGlKVWR4RXJsRWZuOEx5bDVmRWoxU05ISlM1bHZZTnZfQUhkY3hqbjBTbmtaMXRXSEVNTmU3WUdCbUwyODdHeGg5TUV4MGpiOUx3M3d3ZjcyaHBHaF8wRThxVUk5NEJycnNOMTVtZHB0MDkwNXRrZUxmM01GQW9TelRQVXRxN2o5SHRlM19fR2VfcWJLR0N2cFViZ3pKQUQtdGZBdFdkUGo?oc=5",
+      "sent_at": "2026-12-23T21:21:30.641617+00:00"
     }
   ]
 }
