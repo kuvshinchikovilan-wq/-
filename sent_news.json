@@ -380,7 +380,11 @@
     "7e539e01430f",
     "132446da5bba",
     "8c793af57076",
-    "911e9f8938e8"
+    "911e9f8938e8",
+    "99ce4fa57555",
+    "2e0125e958c8",
+    "838c12e7d750",
+    "f8a885bbec20"
   ],
   "sent_headlines": [
     {
@@ -512,6 +516,11 @@
       "title": "חבר מועצת ה-ECB שמקוס: ייתכן שנצטרך להעלות ריבית נוספת | ECB Will Probably Have to Raise Rates Further, Simkus Says",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaXlXa2s4Z09PdnVhZW5xYzJKelBmb0EwRWpHLW1jVzY3OS1hNllpSUlRZExFaTdoQUtObV9FT09xeGpUcjlDZlBHNUE2dVpNVUdmdEpDd0hZYzVaeWtRMEFOT3BINkZQNk52YWdTWkhnN3pEU1BxWXRiVlRyTjdlLTk1cHg2cmpVTlF0WkxFN1RyQUFVSXBJaktyM0VfNm9qQmpRVGVZeE1zcUF4?oc=5",
       "sent_at": "2026-12-23T09:36:52.742683+00:00"
+    },
+    {
+      "title": "טראמפ מזהיר: הגבלות ייצוא השבבים עלולות להצית מלחמת סחר רחבה | Trump reportedly warns AI chip export curbs risk ‘large scale trade war’",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBZUVZsZld6QkNHdDdsdHdncnd3NTdsdnlpRXNkdWJlZUV2djhyX0N3NHBqWFJ0cWxQb1BrRWh2dWJmcm9vUnZPZHQ4LTgweTRIU0J4R0h2Q2FKYmhFN2FqZW45aWFxRkhsbjJHenBnRlBRY2ZEa0tPWFB5Y2huU3M?oc=5",
+      "sent_at": "2026-12-23T10:21:59.893728+00:00"
     }
   ]
 }
