@@ -360,7 +360,9 @@
     "25b9bc27ed4e",
     "ed1b0d069195",
     "f814e7e60690",
-    "54f9588121cf"
+    "54f9588121cf",
+    "059877d56e6e",
+    "4a92ee21f747"
   ],
   "sent_headlines": [
     {
@@ -482,6 +484,11 @@
       "title": "קריאה לעצירת חיבורי מרכזי נתונים לרשת החשמל בארצות הברית | Biggest US Grid Watchdog Calls for Halt to Data Center Hookups",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQV0lQb1p3eXNCbURxTS1SQUlfWTNPXzdqaUNTdWQyTlVYc1EzODN0MklqYll6QkpIbnZ1T2FxOWkxM0tqVUJSVklxNTdKMmVXUHc0YURnWjNnX3IzZjR6Ujdxd3lDODlwNGxpRUl5ZUVkVTJXVDJYOHRiSkFadVVnWjZDT29rZzJEV1h0TkpYcUZ3alFlT1N1dVQ0bndCWjVuS1pBYjRIU19ZMUU0Z3d1b2Zkbw?oc=5",
       "sent_at": "2026-12-23T05:36:04.954309+00:00"
+    },
+    {
+      "title": "טראמפ מאותת על ספקנות לקראת מועד חתימה או וטו על חוק השבבים בארצות הברית | Watch Trump Signals Skepticism With 10 Days to Sign or Veto US Chip Bill",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVko0ME9GNzVFZHRMbkNzQkJZVkZHUmNzSE1YM2RjR2JxcklyNFdPemw2ZnhmZHpiMXhlY1ZkVUphM0Fad0dMMHB6SU5aZDc0Vk5tN3F5MnMwejRoN25SSGtvaUVaSU5uS3g0ak5aNU9TS2VWc3g0RWRGcXZUQUVEazNMMEw1b3M?oc=5",
+      "sent_at": "2026-12-23T06:51:49.387359+00:00"
     }
   ]
 }
