@@ -445,14 +445,12 @@
     "7c2ca281a596",
     "aaccd063ecb2",
     "040987133842",
-    "b17f415dd04e"
+    "b17f415dd04e",
+    "6cef25d2231d",
+    "6415cf620c84",
+    "d8a6b3817d61"
   ],
   "sent_headlines": [
-    {
-      "title": "בכירים בבנק המרכזי האירופי מציבים העלאת ריבית נוספת על השולחן | ECB policymakers put further rate hike on the table",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObkYtTjJ5Qnl5eUtWSE0weXBCNzZmazI0TW5scXF4bnZfT3lyM1hsWGZoaXhOSHFaYUF3alpfb01oUDNIazhuSjlOX0xXZkRiWGppcENNU1gtWjNCaGRWak42VnF4bTNCeEFxM0xUbEVtNWc2VXpSQlBlNkJMbVl5LXcxSU9iVGNTaHVFSWNvbDNGRS1obWVXdnZTVTQ4Zw?oc=5",
-      "sent_at": "2026-12-18T10:58:23.538668+00:00"
-    },
     {
       "title": "לוטניק מגביר את הלחץ על אנבידיה סביב פרשת הברחת השבבים | Lutnick Points Fingers, Intensifies Pressure on Nvidia Over Chip Smuggling",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQcEpxTWVfMTFfUFpmY2tKeDZxcjFNeHRtU08wT0FXSkZaQ3VJVWppdF9oWmJSZEdaSEo0bzBBZjEwUU9raW9wN3Q5blQ5RVZ2a3QxUHZfYnNGbENQRzJET3VtMjRTNmVZRHJIME0xMU5VY1FGMFE3aXhmbmp3SVNqVkZCaVpncFFYdjlxMTJrNy1waWtVX3ltOVpBcG5fX2tl?oc=5",
@@ -597,6 +595,11 @@
       "title": "מדד האינפלציה המועדף על הפד הפתיע כלפי מעלה ומחזק את הגישה הניצית | High PCE inflation reinforces hawkish Fed stance",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE01aGhjTFVFeGo1dUlOdl8zdjB6Y1BiZUZWT0R5S2VYeUJUNVQyMEIyUVBTV1F0ZjN4MHRaR0RBbUE2UzN2aU5FWTFZaTRKZ3h4c3h0Rm5mMjJyWmNoZnBfLVRTaXBES3o3QkJ0eC1PamE?oc=5",
       "sent_at": "2026-12-23T16:08:45.936343+00:00"
+    },
+    {
+      "title": "הפדרל ריזרב עשוי להעלות ריבית בינואר לראשונה זה 21 שנה | The Fed Is Poised for Its First January Rate Hike in 21 Years",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTXNsZTF5ZEZ2QVZrb05ZaGhLY2dFdVZTdVg3OUtzNXpsMUVyeXJacGxZdVJmZ1NRX3B2ZXVoYnVRdUduazlkN1paU3doNzdBVkZ5NmJCRk1mZ3RYQkMyd1NObjB2eS1mSmJPOHp5NGdmS2E3WXdPdWlnUmhNUHpoUGhMcjVkalVwSlRTZg?oc=5",
+      "sent_at": "2026-12-23T17:52:41.973822+00:00"
     }
   ]
 }
