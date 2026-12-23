@@ -391,7 +391,10 @@
     "9885f53aad4a",
     "c82d11f8917f",
     "0bea065ebb9e",
-    "f6341e6cfb99"
+    "f6341e6cfb99",
+    "fb0070d07b2c",
+    "1cb68ef5dd13",
+    "b81f4e7b8b0c"
   ],
   "sent_headlines": [
     {
@@ -528,6 +531,11 @@
       "title": "טראמפ מזהיר: הגבלות ייצוא השבבים עלולות להצית מלחמת סחר רחבה | Trump reportedly warns AI chip export curbs risk ‘large scale trade war’",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBZUVZsZld6QkNHdDdsdHdncnd3NTdsdnlpRXNkdWJlZUV2djhyX0N3NHBqWFJ0cWxQb1BrRWh2dWJmcm9vUnZPZHQ4LTgweTRIU0J4R0h2Q2FKYmhFN2FqZW45aWFxRkhsbjJHenBnRlBRY2ZEa0tPWFB5Y2huU3M?oc=5",
       "sent_at": "2026-12-23T10:21:59.893728+00:00"
+    },
+    {
+      "title": "דיווח: SpaceX תרכוש שבבים של אנבידיה ב-250 מיליארד דולר ב-2027 | SpaceX to buy $250 billion in Nvidia chips in 2027: Report",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQXpNSDEwWnpaOUhqVngxbGJiQkN6Y3FQT1lJcjNJaGZSeERtUVJqUlBTSTA1X0RXa2xVUlJQM1ZVb0EyRFF3bHdYT3pFUFBQNnk0ZEkyelZUb3dXM2FRZmtHUElPbV8yUm1CV1dKSzNKbDFiWE0yc1ItVVA5bXR3QlZhclNyaU5hanZtYkUxTkZkYk9ic09QU05LN3h6VjU3?oc=5",
+      "sent_at": "2026-12-23T11:51:15.538814+00:00"
     }
   ]
 }
