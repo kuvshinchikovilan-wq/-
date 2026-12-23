@@ -435,14 +435,11 @@
     "00396bef3e6f",
     "a4f10e1573b2",
     "cf3d2764b79b",
-    "ed5a937b05c6"
+    "ed5a937b05c6",
+    "330f2514b901",
+    "5216a5170e70"
   ],
   "sent_headlines": [
-    {
-      "title": "הבנק המרכזי ביפן העלה ריבית לשיא מאז 1995 | BOJ Hikes Rate to Highest Since 1995, Signals More Coming",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSDd1MEducnAwdXZYVHRYQ2JQUkkwRE1ES1FOQjlMX0l5SlNwRTk1RThuM0NlQVdtSjJQdU5fR3k1YkdhSzNGNlV0OWpSNnBsQ0MwN1dJMmxvU3VxMFdUcjVVTFpSVklJdlRldERkTXoxUHRYRjB3R05QWWxUOW1kbU8zQ00yN3JJa3JFUGgzNXhPcm15MEhPdGJSdmFHZEl1RTF4RFUwNFJFQ0E?oc=5",
-      "sent_at": "2026-12-18T09:59:14.143643+00:00"
-    },
     {
       "title": "בכירים בבנק המרכזי האירופי מציבים העלאת ריבית נוספת על השולחן | ECB policymakers put further rate hike on the table",
       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxObkYtTjJ5Qnl5eUtWSE0weXBCNzZmazI0TW5scXF4bnZfT3lyM1hsWGZoaXhOSHFaYUF3alpfb01oUDNIazhuSjlOX0xXZkRiWGppcENNU1gtWjNCaGRWak42VnF4bTNCeEFxM0xUbEVtNWc2VXpSQlBlNkJMbVl5LXcxSU9iVGNTaHVFSWNvbDNGRS1obWVXdnZTVTQ4Zw?oc=5",
@@ -587,6 +584,11 @@
       "title": "מניות יצרניות המתכות הנדירות בארה״ב זינקו בעקבות כוונת סין להגביל יצוא | MP Materials, USA Rare Earth Stocks Surge as China Weighs Rare-Earth Export Ban",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVUIwdHRLNm5SZzRYZ2xZX0J5TlZMajNsSzBhWGZUUExpR0U1NEQwT3FQVnhOSll1Q1kzZ0dvdnR2LWJuNllucFJTbmhxS2hfN1RxbndPV0stbmZFWHRlTkVxUU5fQm5HZFdNaVJ1SE5ZQzgxS0JXa1BSeElIeTVzd1FaUHpmQjNob2pHS3N5N25MeDZ1N2Z4dg?oc=5",
       "sent_at": "2026-12-23T14:38:51.068427+00:00"
+    },
+    {
+      "title": "מדד האינפלציה המועדף על הפד הפתיע כלפי מעלה ומחזק את הגישה הניצית | High PCE inflation reinforces hawkish Fed stance",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE01aGhjTFVFeGo1dUlOdl8zdjB6Y1BiZUZWT0R5S2VYeUJUNVQyMEIyUVBTV1F0ZjN4MHRaR0RBbUE2UzN2aU5FWTFZaTRKZ3h4c3h0Rm5mMjJyWmNoZnBfLVRTaXBES3o3QkJ0eC1PamE?oc=5",
+      "sent_at": "2026-12-23T16:08:45.936343+00:00"
     }
   ]
 }
