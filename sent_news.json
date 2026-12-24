@@ -543,14 +543,10 @@
     "45ab20412fb2",
     "90f86ec368e6",
     "dd6058a8449d",
-    "d351d0610212"
+    "d351d0610212",
+    "c51d6df5427c"
   ],
   "sent_headlines": [
-    {
-      "title": "איראן הרחיבה את התקיפות מעבר למצר הורמוז ומאיימת על אספקת הנפט | Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbmNNdEJmV1VhTzFBTjNhSS1GOVdCcmdiV0V6OTF1S3ZFZUE1UWw0ZGs1Ulk2dWxzOGp3Zi10X3ZLNzhoMzNDTTZLdXBXamV3UWVXcldxQW9ESl9TSUxMOUp3eWtFaTIxTmR5UmJjMmhQWEpRRzFBY1ZDejh4MG93X2ZtVFVva0drY0wzU3dxMnJNVUhDWnc?oc=5",
-      "sent_at": "2026-12-19T14:51:28.225185+00:00"
-    },
     {
       "title": "קרן האקטיביסט אליוט מגבירה את הלחץ על פפסיקו | Exclusive | Activist Investor Elliott Ramps Up Pressure on PepsiCo",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVGpkeE5BZmVQMV81QWJtZUxDT2NOQkxBRjJaY2JpTWtvLXRTdFI3SXliZ0dzS25ZTzlKNFhQMlEwVkNQc3A5MjhGNjBwaTRNdW5SUHVOZ3ZsdjhKdmZsYnlpNmdjM3NZTkY5a2V0V1A4eUhDR21MNG9ScU9ZTHBnZ21qaldlWUNSVWs5UGlpZWZrRC0tbjNpall5c2xBaVJM?oc=5",
@@ -695,6 +691,11 @@
       "title": "OpenAI שוקלת הנפקה ציבורית על רקע הוצאות ענק מחשוב | OpenAI Wants to Go Public. Its $90 Billion Compute Bill May Force Its Hand",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWF9vaFpRZHNPTDBHWFptRDR0T0hmTDA4V0pGWExxR1lZYmxDbWVJejdvWERxRHhHM0dOeHdhWVc3M1hLV3MyVGdEcHlaaDZJOHBINmFBUFlZTXA4QVJ0RHQyaFctcHVKZVFDSTF0RVdCcmZRcGNjUjAtZXd2c0t6TVVXbEJTWmRlLUs3S1YtLTBnUGtBc2hMWWFyY3NVaWVJRU5B?oc=5",
       "sent_at": "2026-12-24T05:06:33.180086+00:00"
+    },
+    {
+      "title": "טראמפ צפוי לחתום בקרוב על חוק הגבלות ייצוא שבבים לסין | Trump to sign chip export controls into law 'soon,' NBC News reports",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
+      "sent_at": "2026-12-24T18:06:14.928949+00:00"
     }
   ]
 }
