@@ -1,25 +1,26 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "week": "2026-W51",
   "daily": [
-    "DIS",
+    "ANET",
+    "APP",
+    "CSCO",
     "FTNT",
-    "GE",
-    "HOOD",
-    "NFLX",
-    "RDDT",
-    "SHOP",
+    "META",
     "SMCI"
   ],
   "weekly": [
     "ANET",
     "APP",
     "AVGO",
+    "CSCO",
     "CVNA",
     "DIS",
     "FTNT",
     "GE",
     "NET",
-    "RBLX"
+    "RBLX",
+    "SHOP",
+    "V"
   ]
 }
