@@ -467,14 +467,31 @@
     "17d2fd48812a",
     "ef91f069cea1",
     "b8232bb5579d",
-    "a01e97dd13e3"
+    "a01e97dd13e3",
+    "16e8024b6144",
+    "a32269e166f3",
+    "5afbad1302ba",
+    "40d25f73cb1e",
+    "7cf8bb3456f0",
+    "fc872692cb50",
+    "4ef349330d55",
+    "9a1f0c7c30e3",
+    "3ebe7ba0d9a4",
+    "7cc33be6c6df",
+    "0ee52c2356b5",
+    "7e8b0b11385b",
+    "eee052b5d07b",
+    "5627d2470d6a",
+    "a363c8522811",
+    "c537359f6868",
+    "ec3519a8950c",
+    "95e1986738f4",
+    "f820b66d4aef",
+    "e7312f00a1da",
+    "8ff544fd2598",
+    "35ee2ee5dd7e"
   ],
   "sent_headlines": [
-    {
-      "title": "אמזון מתכננת להשקיע בפרויקט כורים גרעיניים של ויסטרה בפנסילבניה | Amazon Plans to Back Vistra Nuclear Project in Pennsylvania",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxON1M1SXYwQkx3RmlhY3gwYXMzY2g0ZXR2TjRhbWxxVkpnSlZpUW5LTlhBSjc3UmRwSEZCc1VtQVRZeFQxSGh0VC11Z05rNmNtRjM5b05fTzFRZHBCM0ZCY3o1RG1iTkZjS2JDdUtsSG96cl9FNnZUal9VT1dZcXZxck1zd0JGcGhBc3E3UW5GZ0o1emRoNGR6QmI5bWtnQWR4LXFUaDkwa2hnM2Y4UXpB?oc=5",
-      "sent_at": "2026-12-19T14:21:45.104597+00:00"
-    },
     {
       "title": "איראן הרחיבה את התקיפות מעבר למצר הורמוז ומאיימת על אספקת הנפט | Iran expands attacks beyond the Strait of Hormuz, threatening to choke oil supplies",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPbmNNdEJmV1VhTzFBTjNhSS1GOVdCcmdiV0V6OTF1S3ZFZUE1UWw0ZGs1Ulk2dWxzOGp3Zi10X3ZLNzhoMzNDTTZLdXBXamV3UWVXcldxQW9ESl9TSUxMOUp3eWtFaTIxTmR5UmJjMmhQWEpRRzFBY1ZDejh4MG93X2ZtVFVva0drY0wzU3dxMnJNVUhDWnc?oc=5",
@@ -619,6 +636,11 @@
       "title": "ארה״ב וסין האריכו את שביתת הנשק המסחרית בשש חודשים | Bessent and Greer announce six-month extension of U.S.-China trade truce",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUjRtUk1sNm1rSnM0MGlKVWR4RXJsRWZuOEx5bDVmRWoxU05ISlM1bHZZTnZfQUhkY3hqbjBTbmtaMXRXSEVNTmU3WUdCbUwyODdHeGg5TUV4MGpiOUx3M3d3ZjcyaHBHaF8wRThxVUk5NEJycnNOMTVtZHB0MDkwNXRrZUxmM01GQW9TelRQVXRxN2o5SHRlM19fR2VfcWJLR0N2cFViZ3pKQUQtdGZBdFdkUGo?oc=5",
       "sent_at": "2026-12-23T21:21:30.641617+00:00"
+    },
+    {
+      "title": "OpenAI שוקלת הנפקה ציבורית על רקע הוצאות ענק מחשוב | OpenAI Wants to Go Public. Its $90 Billion Compute Bill May Force Its Hand",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWF9vaFpRZHNPTDBHWFptRDR0T0hmTDA4V0pGWExxR1lZYmxDbWVJejdvWERxRHhHM0dOeHdhWVc3M1hLV3MyVGdEcHlaaDZJOHBINmFBUFlZTXA4QVJ0RHQyaFctcHVKZVFDSTF0RVdCcmZRcGNjUjAtZXd2c0t6TVVXbEJTWmRlLUs3S1YtLTBnUGtBc2hMWWFyY3NVaWVJRU5B?oc=5",
+      "sent_at": "2026-12-24T05:06:33.180086+00:00"
     }
   ]
 }
