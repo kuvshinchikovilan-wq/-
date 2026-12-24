@@ -550,14 +550,10 @@
     "b5a782b0e74d",
     "db6df4adc62a",
     "ceb5b452f419",
-    "cb695e620113"
+    "cb695e620113",
+    "bb38e9fcd6bf"
   ],
   "sent_headlines": [
-    {
-      "title": "קרן האקטיביסט אליוט מגבירה את הלחץ על פפסיקו | Exclusive | Activist Investor Elliott Ramps Up Pressure on PepsiCo",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVGpkeE5BZmVQMV81QWJtZUxDT2NOQkxBRjJaY2JpTWtvLXRTdFI3SXliZ0dzS25ZTzlKNFhQMlEwVkNQc3A5MjhGNjBwaTRNdW5SUHVOZ3ZsdjhKdmZsYnlpNmdjM3NZTkY5a2V0V1A4eUhDR21MNG9ScU9ZTHBnZ21qaldlWUNSVWs5UGlpZWZrRC0tbjNpall5c2xBaVJM?oc=5",
-      "sent_at": "2026-12-19T19:08:01.376285+00:00"
-    },
     {
       "title": "איומי המכסים של טראמp מעיבים על סקטור הרכב הקנדי לקראת המועד האחרון | Trump’s 50% Tariff Threat on Hangs Over Canada Auto Sector as Deadline Nears",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQeWJqb0ltQU9BNWFmVnVUdDNuc2tHbF9JZlowZXJuV1Z5YVNKaWhmcHpWSDFYeWFDYy1GMHk3azRFb242dFFFOF9zcnl5bTZBTVhsSzdJQllNTmREN2ZLdnFCeXctSTJGdVQ4SDR3QnY1V29FdVVJTVE5NTlUcUd0UXJtc3k1NUJMTGk5RFFRUG5HcTlueGlWM2xDNjFrakVKaHlZeHNmVzN6dFBzVmFRZThFX192UWxHWjdYcFNFY0FXTUVk?oc=5",
@@ -702,6 +698,11 @@
       "title": "טראמפ צפוי לחתום בקרוב על חוק הגבלות ייצוא שבבים לסין | Trump to sign chip export controls into law 'soon,' NBC News reports",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
       "sent_at": "2026-12-24T18:06:14.928949+00:00"
+    },
+    {
+      "title": "סופר מיקרו תחת חקירה: חשד להברחת שבבי אנבידיה לסין בהיקף מיליארדים | How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZk1fZXVzanMyQnI0aVVrMEIzTUwtVmE1VWpYVzVXdjBSQzFMd1NRQ0pRb0wyRUJaMlRlV3hneS14d0NEOUIwQTRvV3ZsamJBSTBSY0g1Tl96R0txZWJ0UHQ1akxUU0NIUlc3X1FrYmxTNjcxZzd4RlRkSkN2VmVwTGlfZ2g5cElfbTAw?oc=5",
+      "sent_at": "2026-12-24T20:53:21.986972+00:00"
     }
   ]
 }
