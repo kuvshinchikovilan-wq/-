@@ -6,8 +6,14 @@
     "APP",
     "CSCO",
     "FTNT",
+    "GE",
+    "HPE",
+    "MA",
     "META",
-    "SMCI"
+    "NFLX",
+    "SMCI",
+    "TMO",
+    "V"
   ],
   "weekly": [
     "ANET",
@@ -15,12 +21,16 @@
     "AVGO",
     "CSCO",
     "CVNA",
+    "DHR",
     "DIS",
     "FTNT",
     "GE",
+    "MA",
     "NET",
     "RBLX",
+    "RTX",
     "SHOP",
+    "TMO",
     "V"
   ]
 }
