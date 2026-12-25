@@ -3,11 +3,16 @@
   "week": "2026-W51",
   "daily": [
     "ANET",
+    "APP",
     "CSCO",
     "FTNT",
+    "GE",
     "HPE",
+    "MA",
     "NFLX",
-    "SMCI"
+    "SMCI",
+    "TMO",
+    "V"
   ],
   "weekly": [
     "ANET",
