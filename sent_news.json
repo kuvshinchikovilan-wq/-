@@ -589,14 +589,10 @@
     "9c73f803531c",
     "c577d7d25439",
     "d7efc5159431",
-    "84592d0b885a"
+    "84592d0b885a",
+    "90cc241ef359"
   ],
   "sent_headlines": [
-    {
-      "title": "משרד המסחר האמריקאי מרחיב את הרשימה השחורה בתחום השבבים והענן | Commerce Adds Chip, Cloud Firms to Blacklist After Howard Lutnick Testimony",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaVpRbFJaOHpZdHpTeUdTc0Z3X0JQRWJ3U0x1Q3d5NE1kbHJtLVV3RHgtbjgzMEJ6UGZDQlU0QmVZUVV3NHZXVS1xdEl1RmRmS1ZjQ1VyaGp4N0NJX3IwOTNSMndZYjhVSmpuNTNuU0tJTUVoY3c0Umt2dmJQNG0tM2FNX25rNjNKdk5tLWdjZWdpTmQ5c2swMHlYWUhKV21GMTFwN0hYaHo?oc=5",
-      "sent_at": "2026-12-19T20:38:14.963185+00:00"
-    },
     {
       "title": "רומניה מאשימה את רוסיה בתקיפת שלוש אוניות משען במים שלה | Romania accuses Russia of attacking three cargo ships in Nato country's waters",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zczZneGhNSTU2V2NIeGFVdFFCOEtQaUlhUmlLVEpvUXdIenV1STZqYzNUdFNEd3dpNVo1WnVRLVdGWWt6LU1EU3RsajhRamF6UXNnTEpLSWRoRUk?oc=5",
@@ -741,6 +737,11 @@
       "title": "סין מזהירה מכאוס בשרשראות האספקה אם טראמפ יחתום על חוק השבבים | China warns of global supply chain chaos if Trump implements chip export control bill",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX0VkUUJIRUJVSThTOGl6XzlqOEs1bloyZTVIWGVOcnNERW5fZXdwNHZiT1hIRDhYSDZEQlg4aXFHVFMyRFBRZnJoSFMzblhRSWxaQ0RXYWZUV2hua3QzTjJWUmhweHVjUmQ5aFdRTl9yNFVfZnBabFljbHZIOWZPOVhRT1BBY2txbnFhWERGdE54eXV6UGtWckg0MUNxMTh3Si1nMkJ6WWNRc29JSVIzUF96VU92YXhTTFBQd1FCWDMxdXAybS0ydmFYU05sY1R6Vk1GX0tRRnM?oc=5",
       "sent_at": "2026-12-25T14:23:27.542208+00:00"
+    },
+    {
+      "title": "דונלד טראמפ חותם על מכס של 100 אחוזים על יבוא פחם אנתרציט | Christmas coal: Trump signs 100% tariff on anthracite imports, citing national security",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQejhBWDhnNkc0Y3FaQ3UwTVFoMXl6TGJjRHZ0MTVJMDB5MjBESHFndER5aW43TjY0cXZ1Y29HeDQ0Q2thbllFR0szb05ZTklFUy0tLUk1YkJIZVFFejI1WmZOS3NCckZ0RnFKQUw3SExldTY4ZzNPLV96ZEtySTNzaldqaEwwbUJDU3FSMFFYRDY0a2pCN3NvYjloNFFQWWQ3Skx6WFpWbmFDS3hPZFJmZ1JPTHJTTnZESU05aXZmSUvSAcYBQVVfeXFMTUtqT1VNcFQzbk94RWNWRC1fTEJCbEJZUmI2UE9MRHlneEcxb0lmUFZ0Zi1lWldha19INmEtQnNuRk5lVFRLM0k5WU5BUzFBZ0h3ZlpyaXVkUDNnNW53OUhkeGY4NTA2RVg0YXFjQ0NjUkJ4bkpBT2hUSWw3WFFZLWo0eUpSX3F2RVB5c1pTTW05THY2bVpVYlVaV2lhb0RTTlVfZW9EZTlwNVdjU2djb1o1S0hMU0hfWE5IVWhZMnlVSHRpOGl3?oc=5",
+      "sent_at": "2026-12-25T15:06:15.164596+00:00"
     }
   ]
 }
