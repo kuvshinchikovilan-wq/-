@@ -585,14 +585,10 @@
     "d645f7f458a0",
     "941e7048a88f",
     "05b03638b4ad",
-    "b3b4c38a96b2"
+    "b3b4c38a96b2",
+    "9c73f803531c"
   ],
   "sent_headlines": [
-    {
-      "title": "איומי המכסים של טראמp מעיבים על סקטור הרכב הקנדי לקראת המועד האחרון | Trump’s 50% Tariff Threat on Hangs Over Canada Auto Sector as Deadline Nears",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQeWJqb0ltQU9BNWFmVnVUdDNuc2tHbF9JZlowZXJuV1Z5YVNKaWhmcHpWSDFYeWFDYy1GMHk3azRFb242dFFFOF9zcnl5bTZBTVhsSzdJQllNTmREN2ZLdnFCeXctSTJGdVQ4SDR3QnY1V29FdVVJTVE5NTlUcUd0UXJtc3k1NUJMTGk5RFFRUG5HcTlueGlWM2xDNjFrakVKaHlZeHNmVzN6dFBzVmFRZThFX192UWxHWjdYcFNFY0FXTUVk?oc=5",
-      "sent_at": "2026-12-19T19:08:04.751019+00:00"
-    },
     {
       "title": "משרד המסחר האמריקאי מרחיב את הרשימה השחורה בתחום השבבים והענן | Commerce Adds Chip, Cloud Firms to Blacklist After Howard Lutnick Testimony",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaVpRbFJaOHpZdHpTeUdTc0Z3X0JQRWJ3U0x1Q3d5NE1kbHJtLVV3RHgtbjgzMEJ6UGZDQlU0QmVZUVV3NHZXVS1xdEl1RmRmS1ZjQ1VyaGp4N0NJX3IwOTNSMndZYjhVSmpuNTNuU0tJTUVoY3c0Umt2dmJQNG0tM2FNX25rNjNKdk5tLWdjZWdpTmQ5c2swMHlYWUhKV21GMTFwN0hYaHo?oc=5",
@@ -737,6 +733,11 @@
       "title": "סופר מיקרו תחת חקירה: חשד להברחת שבבי אנבידיה לסין בהיקף מיליארדים | How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZk1fZXVzanMyQnI0aVVrMEIzTUwtVmE1VWpYVzVXdjBSQzFMd1NRQ0pRb0wyRUJaMlRlV3hneS14d0NEOUIwQTRvV3ZsamJBSTBSY0g1Tl96R0txZWJ0UHQ1akxUU0NIUlc3X1FrYmxTNjcxZzd4RlRkSkN2VmVwTGlfZ2g5cElfbTAw?oc=5",
       "sent_at": "2026-12-24T20:53:21.986972+00:00"
+    },
+    {
+      "title": "סין מזהירה מכאוס בשרשראות האספקה אם טראמפ יחתום על חוק השבבים | China warns of global supply chain chaos if Trump implements chip export control bill",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX0VkUUJIRUJVSThTOGl6XzlqOEs1bloyZTVIWGVOcnNERW5fZXdwNHZiT1hIRDhYSDZEQlg4aXFHVFMyRFBRZnJoSFMzblhRSWxaQ0RXYWZUV2hua3QzTjJWUmhweHVjUmQ5aFdRTl9yNFVfZnBabFljbHZIOWZPOVhRT1BBY2txbnFhWERGdE54eXV6UGtWckg0MUNxMTh3Si1nMkJ6WWNRc29JSVIzUF96VU92YXhTTFBQd1FCWDMxdXAybS0ydmFYU05sY1R6Vk1GX0tRRnM?oc=5",
+      "sent_at": "2026-12-25T14:23:27.542208+00:00"
     }
   ]
 }
