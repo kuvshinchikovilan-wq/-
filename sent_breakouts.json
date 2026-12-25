@@ -1,19 +1,13 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "week": "2026-W51",
   "daily": [
     "ANET",
-    "APP",
     "CSCO",
     "FTNT",
-    "GE",
     "HPE",
-    "MA",
-    "META",
     "NFLX",
-    "SMCI",
-    "TMO",
-    "V"
+    "SMCI"
   ],
   "weekly": [
     "ANET",
