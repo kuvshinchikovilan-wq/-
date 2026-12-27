@@ -648,14 +648,12 @@
     "e8cafa990723",
     "1e26fa0cd37f",
     "880394cffd08",
-    "7af443867cae"
+    "7af443867cae",
+    "188ce76bc5ea",
+    "d5de93db6763",
+    "04b0b00d4fc8"
   ],
   "sent_headlines": [
-    {
-      "title": "הסנאט בארה״ב אישר חוקי פיקוח קשיחים על יצוא שבבים | Senate approves chip export control bills amid Nvidia scandal, sends to House",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSlBMeVdRTERMd1AtVnJTMEFlSHJ3Z0JwOFo2bGhMby11V0xtUWtzSzZ3UGxiT0pBVVlfc045d19sakEtaVZXb2RKNDIwcmFIVVpZZE9XRjFuVXo0QzJzaDZPUzRnMzdQaThyeHAwUFRncUZNNWkycjJXT0x6dkxhQ21QYVU1ZFlPaTR5ckFvRWlWNkkydEt1a01HRmphZ9IBowFBVV95cUxORGNHUkhkZXl1aWZzYW9WNFlIdlF0bGwtMFQwT1Q2OUp5R3RLQjk1WUtxck9fcG85enA1UFpPRUJYM2pSOW9fSzdpbDhYWU5tQ0lQc08xVzEwOEF6eDZLTHQzekJoZXE4a0RhOFZSZWNHTEN1RGFQVXNYUXphQzJxRHFRbmx2eGZHTFhybE84YmhadHlPWGZkSEZJemVPUDFxRjVn?oc=5",
-      "sent_at": "2026-12-20T18:08:26.106449+00:00"
-    },
     {
       "title": "קריסה חלקית במרכז הנתונים של אן-סקייל בהיקף 45 מיליארד דולר | Nscale’s $45bn data centre suffered partial collapse days before work halt",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbmlObVdiOFhQVVV6bUF1Sk11STg0cllzdDlzWmxrWVlqOXZCdGRpSWM0cmM4a2lnT0VXZnhXcWlHWUdsX3IyQno1d3V2UzJnMlRja1dRaFd6ZWVod1R4MGJxNXplWEhCNGw0eVh6THdNVmlYQkJzbnMwYThCWDN4MTdDTHQ?oc=5",
@@ -800,6 +798,11 @@
       "title": "פריצת ענק של האקרים צפון קוריאנים לבאיינס | North Korean hackers breached two Binance executives' computers before separate group stole $6.3 billion: WSJ",
       "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQRVFUQ0lhaTgySzQzX2lva3ZrcFhsWTJMV0d5SWstQnNsejdwOGt6eVE3TXZ6aXY4eUt1aXNlR2NRSjVidXlhN052Q2VKVGxtS085THZ0OWowazV1eFdXbGZHTHZiamlqY2lUWk5VLUlxbUE1VDVKbEhJZldHRmZISk1JaTlzQ2V1RXVJd1NJVEliT0JsSDJOd1BaSTdKS1UzRGhEZ3RLVDJaTUdTeGI1d0R2WHRCVDJVMU02Y1NxbzFadnpzX2NOd2dvamV4dFdfWkFYd2RDa2UwX05FVlY2M0tlWlhZZ3J2dGpDajd2dlFnTlk3c0RZ?oc=5",
       "sent_at": "2026-12-27T05:38:49.526866+00:00"
+    },
+    {
+      "title": "אזהרה מהבית הלבן: חוק השבבים יחריף את הסיכון לתקיפה בטייוואן | Exclusive: White House warns chip bill makes Chinese attack on Taiwan \"inevitable\"",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJR2pDNEdLOGNzbnRBSEpuQUlDcll0Um1STGxaMnpkemZUazJOWXdScER2bzl2WHBPMmZtQlJQS3JyQlVfMWozMmhjWEdxRjJxdm1JWmpLVjQ5eTkxVnczNGlkOHAzYWcwUUM1bw?oc=5",
+      "sent_at": "2026-12-27T18:53:13.187404+00:00"
     }
   ]
 }
