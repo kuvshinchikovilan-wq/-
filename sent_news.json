@@ -700,14 +700,11 @@
     "2ac6ea410f06",
     "01c68fcf6edf",
     "9298086368d5",
-    "ab47c5c79bc0"
+    "ab47c5c79bc0",
+    "3701f8c822d5",
+    "eddf77295d7b"
   ],
   "sent_headlines": [
-    {
-      "title": "בית הנבחרים בארה״ב אישר פה אחד החמרת הגבלות יצוא שבבים לסין | House Unanimously Votes to Tighten Chip Export Restrictions",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE42UnZCbTNOeW5WdkpxN1JpM2RiT3B3MnIxazFHZjhnVFNYc2xjYWlkd2I4eTNRSTY2eDNhM0lOdjVUZ0w2ak1zUzhIV094U1hzU2NsX2k2QzlfWXp3eTBjNVBOMVlLMXIxLVdjLU9sOHJxdldfb0Y5Y3VjdllJUQ?oc=5",
-      "sent_at": "2026-12-22T05:37:19.344144+00:00"
-    },
     {
       "title": "כווית מגיבה למתקפת טילים וכטב״מים איראנית לעבר מערכת פטריוט אמריקאית | Kuwait responds to missile and drone attack as Iran targets US Patriot system",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOeXVjR2NuS29tR1BHdzlVQkN0aVU3YnB5Z2ZaY2d4U3pVNTJpVW9WaHU5ZXpMNVdLSjFrWnVTNDl6dTdNQV95TXBlVjRxMVFQRzZhTWZDOW5QVTAxeHZ2ZkpUMm9YTjNkc1N2c0txS29EamNVemNJQkUwMEZYOUJPc1B4TGpJWTE4Zzg1TXNFaVpkQy14NnV5RDVIX0pGSi1naVBnT0dXYTBNOER2S3BvNkMxVk1xX3laM2hrS0sydk5ZbDFpYjBUWDV2UdIBywFBVV95cUxPcm50Y1N3NVlGby1PbmhmZW5IU0ZjSXplOTFYWG9LRm8zdFc5ajRRcmV3enVzLXNHV0Rqd1lEN0dObjV0WUhFSC1jb0xHS01JckFESjZUZDlaVjBnRndXWGtLNG02akl0eU5teVBOQ1VYd3hEb2daTlhuM05jY05aaUtPX1NURXAtVlRCMkVwSDZUbkJKT1Vhb1Fxdy1fcmstUHlMYzYyWjF6M2ZyZVBxT080VG05Q1Z3eEw2N3dlQzRsS1hKbFNMQmtwVQ?oc=5",
@@ -852,6 +849,11 @@
       "title": "ארה״ב ביצעה תקיפה מדויקת בקובה, דולר עולה וחוזים יורדים | US military launches precision strike against Cuba, Trump says",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSzgtY0ZaMUxGU29rNW5GSGZ0SW9mbVlKLUNIMTBiZW9SZmstSkFmWUh6MEtWOTVJR1Y2aWNLYmlja2hmM0UzbEcwOGZyMDd6bnI2ZnM3N0pqVElkR2FPYjNmT2d2M3NUVjdCb2FpeG9pdzc5NGl4aWoyODVRT3lGTVBld09BckFvaFZqeHA5d1pUa2JibC1BNzY0THlPQUVjR240cEIzQTRhbTRuakRjZUk0aGJrcWx5UFE?oc=5",
       "sent_at": "2026-12-28T07:52:57.361014+00:00"
+    },
+    {
+      "title": "ירידות במניות השבבים באסיה בעקבות חוק ייצוא חדש | Asian chip stocks slide as Trump lets sweeping U.S. export-control bill become law without his signature",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMTFmeFRxeVd1V01yU3NFbFFBQ2FQREgzeTlvOEtSbnRWUEFKdm5xTDg3R0FMYkRLZ0lnMEVkeHU4WmV1dVc0WjBCT2R6VDhDc0hMMTZEaURfTjNCYk1FeW1qaGJUcHVWbU9YQXlaN1RXS2U5cnBfZ19QY3lIRE5QaWg3ZTUteTMx?oc=5",
+      "sent_at": "2026-12-28T10:39:38.353734+00:00"
     }
   ]
 }
