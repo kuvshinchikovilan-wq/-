@@ -685,14 +685,11 @@
     "38717f1d817d",
     "f537e78f1b43",
     "bba1cd528bcb",
-    "69da3663ce79"
+    "69da3663ce79",
+    "0e138fad084f",
+    "409fd245fe1c"
   ],
   "sent_headlines": [
-    {
-      "title": "משרד המסחר בארצות הברית נערך לחסום גישת חברות סיניות לענן | Commerce Readies Rule to Bar Chinese Firms From US Cloud Access",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQRE1JczlZY20zT1UxWlFkUVdwZDBHWGo4YldWdjBRS2VxejdYdjZubS0zRHFfSFpVeFA1VXBGWllKZ3lLbTVqNnBQZ21zRUtRejJfTTd1NHl4aW53ajJHbGZ1UVVxeUFybW9Ha0Z5N19IT3p1WVQ4NVJxWG5BcDZ2anRWUndzSEdwMlgtVWZSYjJLRVM1czhwcVF6MHRwaXhGWE9NVmxhdUdwOFA0czVwQ1RqTmM?oc=5",
-      "sent_at": "2026-12-22T05:08:51.918754+00:00"
-    },
     {
       "title": "בית הנבחרים בארה״ב אישר פה אחד החמרת הגבלות יצוא שבבים לסין | House Unanimously Votes to Tighten Chip Export Restrictions",
       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE42UnZCbTNOeW5WdkpxN1JpM2RiT3B3MnIxazFHZjhnVFNYc2xjYWlkd2I4eTNRSTY2eDNhM0lOdjVUZ0w2ak1zUzhIV094U1hzU2NsX2k2QzlfWXp3eTBjNVBOMVlLMXIxLVdjLU9sOHJxdldfb0Y5Y3VjdllJUQ?oc=5",
@@ -837,6 +834,11 @@
       "title": "טראמפ לא יחתום על חוק הגבלת שבבי הבינה המלאכותית | Trump says he won’t sign chips export control bill but it will become law without him",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQmZ6RVBpY1o1VENQdEExSmtzQmVGUzN2TTg4dWVQWjFTMVBfV3RPWW1pNjU0dENtdnVsbFhPUEE0WGppUG5VWlQ3bFA3OEthem1qNU1veVNmQzZuTVM3T1JQd1AtdExwUzVqMTNvUW5WTE80bGdfa0ppNjJuVV9WZWNKNDZrcjNKNmwtSGhfdGVRZFFUTV9sOVV0TlNLUmVCM245VTZpdFZoQUZFNFZOTDAxWnVYdjNxdWRDOGFTUlh4b2ROdEttU1lmNTY?oc=5",
       "sent_at": "2026-12-28T07:07:08.043176+00:00"
+    },
+    {
+      "title": "ארה״ב ביצעה תקיפה מדויקת בקובה, דולר עולה וחוזים יורדים | US military launches precision strike against Cuba, Trump says",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSzgtY0ZaMUxGU29rNW5GSGZ0SW9mbVlKLUNIMTBiZW9SZmstSkFmWUh6MEtWOTVJR1Y2aWNLYmlja2hmM0UzbEcwOGZyMDd6bnI2ZnM3N0pqVElkR2FPYjNmT2d2M3NUVjdCb2FpeG9pdzc5NGl4aWoyODVRT3lGTVBld09BckFvaFZqeHA5d1pUa2JibC1BNzY0THlPQUVjR240cEIzQTRhbTRuakRjZUk0aGJrcWx5UFE?oc=5",
+      "sent_at": "2026-12-28T07:52:57.361014+00:00"
     }
   ]
 }
