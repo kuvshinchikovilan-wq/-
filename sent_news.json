@@ -653,19 +653,27 @@
     "d5de93db6763",
     "04b0b00d4fc8",
     "9a914327f883",
-    "058d69fc3980"
+    "058d69fc3980",
+    "f8889251b5f4",
+    "c70d242594dd",
+    "ddd4328ac7dd",
+    "b1a521b2b38e",
+    "b706b40493ed",
+    "e731d885acf7",
+    "c06d0f55b903",
+    "b96a13cfc975",
+    "19a868d8cde4",
+    "2ccdc5c82f32",
+    "6a65357f1c81",
+    "88f5a2f9ce8e",
+    "cb02ef98275f",
+    "3016e3a488b8",
+    "06adeb63299a",
+    "1730afe45c3b",
+    "b4a1f98055f4",
+    "b1b900e34ae1"
   ],
   "sent_headlines": [
-    {
-      "title": "קריסה חלקית במרכז הנתונים של אן-סקייל בהיקף 45 מיליארד דולר | Nscale’s $45bn data centre suffered partial collapse days before work halt",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbmlObVdiOFhQVVV6bUF1Sk11STg0cllzdDlzWmxrWVlqOXZCdGRpSWM0cmM4a2lnT0VXZnhXcWlHWUdsX3IyQno1d3V2UzJnMlRja1dRaFd6ZWVod1R4MGJxNXplWEhCNGw0eVh6THdNVmlYQkJzbnMwYThCWDN4MTdDTHQ?oc=5",
-      "sent_at": "2026-12-21T06:22:34.889500+00:00"
-    },
-    {
-      "title": "האיחוד האירופי בוחן את עסקת הענק של אנבידיה ו-Hugging Face | EU Officials Set to Review Nvidia’s $13 Billion Hugging Face Deal",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZlpidzhSSm5NX2FEbWJRd3NCNUNPRUFWZG1QWUpqb25Zb1E4RlRIOU1mOW5KZ1BSOHJXeTBFNjlseFZEYUZOYTRnWUgtd2steUE2V3dNb2xTSFdBdXo3ZEJoQkF3UUN1Q3Nhb1dFY2tRRUxzMmdob0tySHJsM2I2N25vcG5yRURsOUpfQWlsVV84dnl1ZC1oclZ0eXdoODNHZmZB?oc=5",
-      "sent_at": "2026-12-21T14:07:01.368457+00:00"
-    },
     {
       "title": "סין מאיימת בצעדי נגד בעקבות אישור חוקי הגבלת שבבי הבינה המלאכותית בארה״ב | China threatens measures against US laws to restrict AI chip exports",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Bel9pQm1wcDE5UzVkbTNOdjd3RlM3aENfc29HY0F6WWJEcDFVTUtlOFJiWWJNQWpXZjZXR0Y4WTFIX0ttcEFHbXowX0V1TGlPVllGTTNlbFdNcnc?oc=5",
@@ -805,6 +813,16 @@
       "title": "אזהרה מהבית הלבן: חוק השבבים יחריף את הסיכון לתקיפה בטייוואן | Exclusive: White House warns chip bill makes Chinese attack on Taiwan \"inevitable\"",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJR2pDNEdLOGNzbnRBSEpuQUlDcll0Um1STGxaMnpkemZUazJOWXdScER2bzl2WHBPMmZtQlJQS3JyQlVfMWozMmhjWEdxRjJxdm1JWmpLVjQ5eTkxVnczNGlkOHAzYWcwUUM1bw?oc=5",
       "sent_at": "2026-12-27T18:53:13.187404+00:00"
+    },
+    {
+      "title": "טראמפ לא יחתום על חוק הגבלות שבבי הבינה המלאכותית | Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWUzdCd2ZGSlhhOUhpOFB2ZGNTWnlEWmwtalZUcEdVU0xlb0xoT2NFcVR1Uy1wUEZuUHBVX1lldDFvdUFtbl9LX01SRUtHWnItVXhmNEV3Qnhjd2s?oc=5",
+      "sent_at": "2026-12-28T05:06:19.793914+00:00"
+    },
+    {
+      "title": "טראמפ תוקף את הפד ודורש הורדת ריבית | The Federal Reserve is the 'most dangerous enemy' of the U.S., Trump says, calling for lower rates",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5QRUViWUEzVTJnVnZJbFVTOVJ3RFVYRkJENEFWNDcwMjBUT3VMN1h0NUl1QWo5MExEcDg1T1VWenVQcndoMk5kNjdhVEtfUFZLN0ZBWG10Y1RVWFRWd2tINzlZbVRJVDFoZV9MYmtzblZHcmlvV1BB0gF8QVVfeXFMTTZjQWJxVmN5X0U3cXduNFJRbE5QQ2F6X1BXcVdEVWR4YVlsQzlVUld3dENJY2EzN2xQSVpwU0cwUzdyYlo2Wjhpc2VrVHBVZ2pjYUw4TWlXM3JONV9yQkVJaHVkNEhRNl9uVmFzQ3RFc0I3NXdhS3RyTU9YYg?oc=5",
+      "sent_at": "2026-12-28T05:06:23.756462+00:00"
     }
   ]
 }
