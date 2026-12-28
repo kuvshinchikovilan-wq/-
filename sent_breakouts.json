@@ -1,35 +1,6 @@
 {
-  "date": "2026-12-25",
-  "week": "2026-W51",
-  "daily": [
-    "ANET",
-    "APP",
-    "CSCO",
-    "FTNT",
-    "GE",
-    "HPE",
-    "MA",
-    "NFLX",
-    "SMCI",
-    "TMO",
-    "V"
-  ],
-  "weekly": [
-    "ANET",
-    "APP",
-    "AVGO",
-    "CSCO",
-    "CVNA",
-    "DHR",
-    "DIS",
-    "FTNT",
-    "GE",
-    "MA",
-    "NET",
-    "RBLX",
-    "RTX",
-    "SHOP",
-    "TMO",
-    "V"
-  ]
+  "date": "2026-12-28",
+  "week": "2026-W52",
+  "daily": [],
+  "weekly": []
 }
