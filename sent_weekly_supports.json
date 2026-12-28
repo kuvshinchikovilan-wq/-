@@ -1,27 +1,10 @@
 {
-  "week": "2026-W51",
+  "week": "2026-W52",
   "sent": [
-    "ADI",
-    "AMD",
-    "AXP",
     "BLK",
-    "CEG",
-    "CVX",
-    "DIA",
-    "IGV",
-    "ISRG",
-    "JPM",
     "MS",
     "MSFT",
     "QCOM",
-    "QQQ",
-    "SBUX",
-    "SPY",
-    "TSLA",
-    "VRTX",
-    "VST",
-    "WMT",
-    "XLI",
-    "XOM"
+    "TSLA"
   ]
 }
