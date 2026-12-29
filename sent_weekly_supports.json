@@ -4,12 +4,16 @@
     "BLK",
     "CEG",
     "CVX",
+    "DIA",
+    "IGV",
     "MS",
     "MSFT",
     "QCOM",
     "QQQ",
     "TSLA",
     "VRTX",
-    "VST"
+    "VST",
+    "XLE",
+    "XLI"
   ]
 }
