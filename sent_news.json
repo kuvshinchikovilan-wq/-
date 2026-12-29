@@ -775,14 +775,11 @@
     "2ff4deb5f0d4",
     "928819e2669d",
     "a6982af7e6cc",
-    "74fb08575bb4"
+    "74fb08575bb4",
+    "ad4a2c6405d9",
+    "970c06b11c2c"
   ],
   "sent_headlines": [
-    {
-      "title": "הקונגרס אישר הגבלות ייצוא חדשות על שבבים וציוד ייצור | The Morning Risk Report: Congress Passes Chip Export Controls",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWE9CZ3FBSkhzcGNJM3dZb0VUZWVNSWlQRzVuTTdkanBJanJiRFR3S2JPNnlLMFZkZUl3ZTdsRlFWemFGTVNQQlBnMkJiSUI5Szd6NmwxbW1oVWVhakRKblVMOXJkSGlkQWUwQXNtMHJ4YmNtU2laZXhQNTJ4UHhMc1NKVzVYcS12MzkweDlEanFoU1F6N0dHbFItYm10ZThCUVh3Rks3WXRiak9oS3ZsUFRvVQ?oc=5",
-      "sent_at": "2026-12-22T12:51:18.349370+00:00"
-    },
     {
       "title": "מניות השבבים יורדות בעקבות אישור חוק ההגבלות על ייצוא לסין | Nvidia, AMD, and Other AI Stocks Fall After Congress Passes Chip Export Bill",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS3JFZjlYc1NmRUxUQTktWUVrb3pnRWkyQkZpM2YwOEhYOVFGUkdkcFJpQk1NS3RiMHBfUGhSV1V4eWJEZEhlbEJCNzV6WVEwc3ZmbjBDWWZzR0Via3Bqc1dUdnlpNm5GRk00T3VpRDRzSDcxSEk2dHZ4SXVCajZqbkF4SWJTMUNRdEdVdVNiSzM0ZTZCdFAyaDhDNks?oc=5",
@@ -927,6 +924,11 @@
       "title": "קובה מנתקת את הקשרים הדיפלומטיים עם ארה״ב | Cuba Severs US Ties as Trump Defends Airstrike",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcDRsQnoxbVFseXc1MWJfOXZVUkJFbVQ1T2xvQ0pWaFFIYnRLQ2c2VHZ0RXNwUHhvY2o0VXFVRmI3SHZkYnl5WEpUSFBUVnNtLVd6ZHJQaXFZd3ZVXzBqVUNvbThYaTZGN3E5RnlqZWpVTkR5LWNLZUUycUJOcDJDd0dCb1ZEXzZTT1VWVXI2U3FlRW5OSzNhTi12OHZxbENSaWc?oc=5",
       "sent_at": "2026-12-29T05:06:05.603448+00:00"
+    },
+    {
+      "title": "חוזים עתידיים בוול סטריט יורדים בעקבות תקיפה באמריקה הקובנית | US Stock Futures Drop as China Curbs, Cuba Strike Hit Sentiment",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdXFuMkUxR1dGNHNhaUVzODdCbHpid0Mwcm92Z3J5dTNReEh3S2ZERHlXRGY5VG9rUzJ5TlF1eGg0OFV1Q1FCUFk3ZDNBUlFlc1VkMEh3RmlIQ2VlR25HTGYxemlBbXFNdEd5LXYtRDBsejdOQWU0SVowUlNwTGlJdkRpbnJPcERwZ3hJN09kQkxmTUtlZnpyVFdxYktLT0ZqVVFfNnNGUlhTLWtNeS1XT1Rrdw?oc=5",
+      "sent_at": "2026-12-29T08:36:44.013902+00:00"
     }
   ]
 }
