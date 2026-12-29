@@ -778,14 +778,12 @@
     "74fb08575bb4",
     "ad4a2c6405d9",
     "970c06b11c2c",
-    "13ae3b67f278"
+    "13ae3b67f278",
+    "a08da0a95ab5",
+    "2909b55499b4",
+    "9dc3f702f447"
   ],
   "sent_headlines": [
-    {
-      "title": "מניות השבבים יורדות בעקבות אישור חוק ההגבלות על ייצוא לסין | Nvidia, AMD, and Other AI Stocks Fall After Congress Passes Chip Export Bill",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS3JFZjlYc1NmRUxUQTktWUVrb3pnRWkyQkZpM2YwOEhYOVFGUkdkcFJpQk1NS3RiMHBfUGhSV1V4eWJEZEhlbEJCNzV6WVEwc3ZmbjBDWWZzR0Via3Bqc1dUdnlpNm5GRk00T3VpRDRzSDcxSEk2dHZ4SXVCajZqbkF4SWJTMUNRdEdVdVNiSzM0ZTZCdFAyaDhDNks?oc=5",
-      "sent_at": "2026-12-22T15:54:20.071273+00:00"
-    },
     {
       "title": "S&P מורידה את דירוג האשראي של אנבידיה בשל חשש מהפרות יצוא | Nvidia credit rating cut by S&P because of ‘potential export-control violations’ and ‘executive oversight’",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1RdTBXR2hJbm15YlV1QUFEbmM5cTNRRGxnTHk2aHhnVVdnNmtxTVlEcDVCTDZoRlI2OHNnMXpCWkttS2tSb3FSSVVYenBBdE1feXZnNl9rLXpMMmtRRVZia2hHUm5jS3pQdUHSAW9BVV95cUxPaUJianFBNmk3VUtIV0FJWEhuVTl2czc3d051VUF4WE5QdDFwOWFFMGJHaFoySXZleHpfNnRfdzZlQ2I5cVBTUE9OWFZkRUVNd01KQjJlN1VDLUhjNHNBQnRKbDJ4Z0loUEdZYWwyUWs?oc=5",
@@ -930,6 +928,11 @@
       "title": "חוזים עתידיים בוול סטריט יורדים בעקבות תקיפה באמריקה הקובנית | US Stock Futures Drop as China Curbs, Cuba Strike Hit Sentiment",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQdXFuMkUxR1dGNHNhaUVzODdCbHpid0Mwcm92Z3J5dTNReEh3S2ZERHlXRGY5VG9rUzJ5TlF1eGg0OFV1Q1FCUFk3ZDNBUlFlc1VkMEh3RmlIQ2VlR25HTGYxemlBbXFNdEd5LXYtRDBsejdOQWU0SVowUlNwTGlJdkRpbnJPcERwZ3hJN09kQkxmTUtlZnpyVFdxYktLT0ZqVVFfNnNGUlhTLWtNeS1XT1Rrdw?oc=5",
       "sent_at": "2026-12-29T08:36:44.013902+00:00"
+    },
+    {
+      "title": "חידוש התקיפות במצר הורמוז מעלה את מחירי הנפט | Oil prices rise as Hormuz tanker attacks revive supply concerns",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2lIcTZLdTJpUDFtQ2JUTlp0LThNbUVjZ094RHE1X2ZmSmJ1LS16ZFNoYkFRZjFIelpYaEpMYmlIVkxsZ2RVLUNuazFSc0FWRDdrYnpTMDBTQ2dSMWFrc3NHY0tSNjNwQ0RLZGdyLXZONkJsV3dHX1NQdU1LSU5Gd2w1SFQyWTdBREs0OVBGX0I0VjJZVFNZYkhyVmljYTZ5ZEE?oc=5",
+      "sent_at": "2026-12-29T09:53:35.556327+00:00"
     }
   ]
 }
