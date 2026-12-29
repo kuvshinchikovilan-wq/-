@@ -747,14 +747,24 @@
     "5c9578c1d2b8",
     "9b192a436a3b",
     "3d8bfd21e411",
-    "c890f5b594a0"
+    "c890f5b594a0",
+    "da5bc170ac0e",
+    "0e2c90bbe6b8",
+    "f60a72f54edb",
+    "fceaa4d47fdf",
+    "deef23d9bfb3",
+    "e03ce8de3e34",
+    "2bd17b8ee925",
+    "43984a3ecc81",
+    "f3b46d4313ec",
+    "d7a4dea8a82a",
+    "14227c7f81ae",
+    "589d2d3ab618",
+    "f77405e2c4a7",
+    "ea96f20d4e72",
+    "5bffc29692e2"
   ],
   "sent_headlines": [
-    {
-      "title": "אינטל זוכה בהתחייבויות מרכזיות לשבבי בינה מלאכותית בסין על רקע קשיים של אנבידיה | EXCLUSIVE: Intel wins major China AI chip commitments as Nvidia falters",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOVJ5V09vNHYtNnhyMEFZU0NKUndLcFVJZ2hMUThlVTBoR2NUZV9EeFp2a2JYVjM2eDNQWmcyeGN3SU9wZHF4RjN3aFNpS2tWOUhvc1UyYjEtRTJ2V3J2eXh3bXEzdVpSLWx5QkZYSkxqNWxRNHJiZzc1MEptWVlHVFBPR1kzU0FOeFdramNuYVpRVU5QU291VGJERkVkSGdMSzVlZ3ByazE?oc=5",
-      "sent_at": "2026-12-22T08:06:27.108750+00:00"
-    },
     {
       "title": "הקונגרס אישר הגבלות ייצוא חדשות על שבבים וציוד ייצור | The Morning Risk Report: Congress Passes Chip Export Controls",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWE9CZ3FBSkhzcGNJM3dZb0VUZWVNSWlQRzVuTTdkanBJanJiRFR3S2JPNnlLMFZkZUl3ZTdsRlFWemFGTVNQQlBnMkJiSUI5Szd6NmwxbW1oVWVhakRKblVMOXJkSGlkQWUwQXNtMHJ4YmNtU2laZXhQNTJ4UHhMc1NKVzVYcS12MzkweDlEanFoU1F6N0dHbFItYm10ZThCUVh3Rks3WXRiak9oS3ZsUFRvVQ?oc=5",
@@ -899,6 +909,11 @@
       "title": "טראמפ עשוי להעלות מכסים על רכבים מקנדה ל-50% | Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1hS1owS1Q3VkotdGJ6TXA4bzlIVEhsaEpoWnBoSEVlX1Y2YmU2VVBqMHFZMXJTYnRtUnlNX0I4RE1aZzUzRVZDYkdCUTh4dmgwN3VjekN3WGVrSTBlWjRjczdRYklVa21RRmtwNEt4Nk1ka1psczhF0gF8QVVfeXFMTWZRV3BKNEhRM0U5MmkwUWxFMksyTnJLWmlocTVNMUdBUk9QbzFGendkNWNYRmNXWU1tYlUyMkYxbmJCR3h3azk3SmJaQms2aEhqOElUcFZ0OUFIdXE5THlFd1ZXeExrZWtoWnlheGhEd3NZNDltc2pFd1hocQ?oc=5",
       "sent_at": "2026-12-28T16:21:55.479640+00:00"
+    },
+    {
+      "title": "קובה מנתקת את הקשרים הדיפלומטיים עם ארה״ב | Cuba Severs US Ties as Trump Defends Airstrike",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcDRsQnoxbVFseXc1MWJfOXZVUkJFbVQ1T2xvQ0pWaFFIYnRLQ2c2VHZ0RXNwUHhvY2o0VXFVRmI3SHZkYnl5WEpUSFBUVnNtLVd6ZHJQaXFZd3ZVXzBqVUNvbThYaTZGN3E5RnlqZWpVTkR5LWNLZUUycUJOcDJDd0dCb1ZEXzZTT1VWVXI2U3FlRW5OSzNhTi12OHZxbENSaWc?oc=5",
+      "sent_at": "2026-12-29T05:06:05.603448+00:00"
     }
   ]
 }
