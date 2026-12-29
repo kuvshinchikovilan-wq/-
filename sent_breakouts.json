@@ -1,6 +1,14 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "week": "2026-W52",
-  "daily": [],
-  "weekly": []
+  "daily": [
+    "CSCO",
+    "FTNT",
+    "S"
+  ],
+  "weekly": [
+    "AVGO",
+    "FTNT",
+    "S"
+  ]
 }
