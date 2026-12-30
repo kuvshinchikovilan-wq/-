@@ -877,14 +877,11 @@
     "a24f5067dbc7",
     "50c3aeddc615",
     "e04929526a63",
-    "886f8070f147"
+    "886f8070f147",
+    "2ab54fdb8309",
+    "0a46695712b5"
   ],
   "sent_headlines": [
-    {
-      "title": "קריאה לעצירת חיבורי מרכזי נתונים לרשת החשמל בארצות הברית | Biggest US Grid Watchdog Calls for Halt to Data Center Hookups",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQV0lQb1p3eXNCbURxTS1SQUlfWTNPXzdqaUNTdWQyTlVYc1EzODN0MklqYll6QkpIbnZ1T2FxOWkxM0tqVUJSVklxNTdKMmVXUHc0YURnWjNnX3IzZjR6Ujdxd3lDODlwNGxpRUl5ZUVkVTJXVDJYOHRiSkFadVVnWjZDT29rZzJEV1h0TkpYcUZ3alFlT1N1dVQ0bndCWjVuS1pBYjRIU19ZMUU0Z3d1b2Zkbw?oc=5",
-      "sent_at": "2026-12-23T05:36:04.954309+00:00"
-    },
     {
       "title": "טראמפ מאותת על ספקנות לקראת מועד חתימה או וטו על חוק השבבים בארצות הברית | Watch Trump Signals Skepticism With 10 Days to Sign or Veto US Chip Bill",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVko0ME9GNzVFZHRMbkNzQkJZVkZHUmNzSE1YM2RjR2JxcklyNFdPemw2ZnhmZHpiMXhlY1ZkVUphM0Fad0dMMHB6SU5aZDc0Vk5tN3F5MnMwejRoN25SSGtvaUVaSU5uS3g0ak5aNU9TS2VWc3g0RWRGcXZUQUVEazNMMEw1b3M?oc=5",
@@ -1029,6 +1026,11 @@
       "title": "פריצה לגוגל: קוד מודלי הבינה המלאכותית Gemini נגנב | Google System Breached by Hacker Who Stole Gemini AI Model Code",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE?oc=5",
       "sent_at": "2026-12-30T05:53:08.322912+00:00"
+    },
+    {
+      "title": "-SK היניקס תרכוש מכונות מ-ASML ב-6.9 מיליארד דולר | South Korea's SK Hynix to acquire DUV scanners from ASML for $6.9 billion",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNQUprS1UxWGJiZFhDWXo5LU5DLVJYbGdzNnVkR2M0Q214a1lkZzA2bFVWTmczNExDZDV5cmdTcDJDdXExZVhqWmtncGtHa0p4TGZYbTVaM0U5eFdqRlNlMEVXZEJJZXJjSnptZ1F1ZFRzYW9KSk9ZMlJkeldkRDNpT2dxSlFOMVBRdmpwSzhxZWtSYXdOaVB3LTRzejhyY1dHMUdUeTF6WVlHMzBYMWdCVWJvNA?oc=5",
+      "sent_at": "2026-12-30T08:38:09.348942+00:00"
     }
   ]
 }
