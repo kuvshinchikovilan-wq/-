@@ -1,17 +1,23 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "week": "2026-W52",
   "daily": [
     "CSCO",
     "FTNT",
+    "OKTA",
     "PANW",
-    "S"
+    "PLTR",
+    "ZS"
   ],
   "weekly": [
     "AVGO",
     "CSCO",
     "FTNT",
+    "NET",
+    "OKTA",
     "PANW",
-    "S"
+    "PLTR",
+    "S",
+    "ZS"
   ]
 }
