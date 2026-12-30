@@ -843,14 +843,28 @@
     "0d3e513b4781",
     "f71f8298707c",
     "6fd611d30802",
-    "ecfffb863cb1"
+    "ecfffb863cb1",
+    "b2b3d008ab9c",
+    "52fa87b087c3",
+    "1cf2cbacd666",
+    "681abfa09c8b",
+    "efa820989d9f",
+    "a9c2cdef2180",
+    "e66ee5424624",
+    "df96f90530c7",
+    "9b7ff92a0f70",
+    "7835f30ab6bd",
+    "8f6dc10113c5",
+    "5aabea29fcee",
+    "9481490e13b8",
+    "550475771e45",
+    "cd5bbf783c1b",
+    "38194c7b9e90",
+    "91cf691be8f3",
+    "90fe10f02d28",
+    "411e07dfeb71"
   ],
   "sent_headlines": [
-    {
-      "title": "החרפת מגבלות השבבים על סין מציתה ירידות בשווקים וחשש מגמול | Trump Cornered Over Chip Curbs That Risk Blowback by Xi, Allies",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPd2NqekdENGRXYzJFby1kVUlScVhINVRfLXVVMVMtWTFya211c1QydjZuNXRNYmVLRkIwZDFiUjNoZ3dmWGJnQ1JnTWJicXFiQUZYRGcwUGpFbWtadnVIdy1RUElIdHEyVFdXS2NzdWN1b3pQVE1aTVlwYkxhNl9tbmk2LWZMb1pWcG4td1dpLWFlRFgwUTBxSDhXSUZDSTRudnprYnpHVFdHMHRjOWRpQkRXcw?oc=5",
-      "sent_at": "2026-12-22T20:36:16.090215+00:00"
-    },
     {
       "title": "ארה״ב אוסרת על כניסת מכוניות סיניות למשך חמש עשרה שנים | US bans Chinese cars for 15 years despite global shift to electric vehicles",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWHl6TWU2RXdZSkJCTmNvR05YREF5b1VwOUtfZFhscnY3ZWp0UV8tV1ZjbTAtSzYwZ3FTZ3MzZGR0OVBrS050NVVrVkw4TGpFY2JIdml6OE5FWG5fY1RpWGE3SmdUdnpGTUJEN0tCWXFVZ21tZnJfakoxZ3ZBenlJT0NlVWhRaHNaVXduSUI1MA?oc=5",
@@ -995,6 +1009,11 @@
       "title": "תחזית שיא להוצאות הון של TSMC מאותתת על המשך גל ה-AI ב-2027 | Record TSMC spending estimate signals the $1.4 trillion AI capex bonanza will continue in 2027",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5EdTl5Ujk4V2xfc19tRUxFQ044T1hUaXFrWVJGTnowRmhmY0dzTVdXLXJQYkZpNWZ5Rk1uZWlIeE5WVGJyMHdhM3JiVXJVS01MRGliU0xKM1UzZlJWbHY2c0hkaU9qY0xKeUZj?oc=5",
       "sent_at": "2026-12-29T14:54:43.347325+00:00"
+    },
+    {
+      "title": "אורקל מגייסת עד 16 מיליארד דולר לרכישת שבבים | Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUdsWUdFS294cnRnYno1UkFrc0xqQTJpbzhNWlRWaUs2bmdiSjhEVDc4QVVNcXFwMGtRVFRPOGEyVFZIRW5mTUVqR0FMWHM0T0c1MFJVcVVzWS1RM1lHaUZpRDRkRzJRa1VfNVBVX2tHMG8yT0lNbmdMeVJPbHJISnFfdmFNVlZoeWQ2WDV6M013b3BhV28wZmVR?oc=5",
+      "sent_at": "2026-12-30T05:06:14.663216+00:00"
     }
   ]
 }
