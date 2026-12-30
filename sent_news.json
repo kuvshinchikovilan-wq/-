@@ -866,14 +866,11 @@
     "cc9ba2a2cc7f",
     "85934b14c07d",
     "6a65e383ef8e",
-    "77d4de97fecc"
+    "77d4de97fecc",
+    "5906b86d5e08",
+    "ea08dc5bcdbb"
   ],
   "sent_headlines": [
-    {
-      "title": "ארה״ב אוסרת על כניסת מכוניות סיניות למשך חמש עשרה שנים | US bans Chinese cars for 15 years despite global shift to electric vehicles",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWHl6TWU2RXdZSkJCTmNvR05YREF5b1VwOUtfZFhscnY3ZWp0UV8tV1ZjbTAtSzYwZ3FTZ3MzZGR0OVBrS050NVVrVkw4TGpFY2JIdml6OE5FWG5fY1RpWGE3SmdUdnpGTUJEN0tCWXFVZ21tZnJfakoxZ3ZBenlJT0NlVWhRaHNaVXduSUI1MA?oc=5",
-      "sent_at": "2026-12-22T21:21:30.885380+00:00"
-    },
     {
       "title": "קריאה לעצירת חיבורי מרכזי נתונים לרשת החשמל בארצות הברית | Biggest US Grid Watchdog Calls for Halt to Data Center Hookups",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQV0lQb1p3eXNCbURxTS1SQUlfWTNPXzdqaUNTdWQyTlVYc1EzODN0MklqYll6QkpIbnZ1T2FxOWkxM0tqVUJSVklxNTdKMmVXUHc0YURnWjNnX3IzZjR6Ujdxd3lDODlwNGxpRUl5ZUVkVTJXVDJYOHRiSkFadVVnWjZDT29rZzJEV1h0TkpYcUZ3alFlT1N1dVQ0bndCWjVuS1pBYjRIU19ZMUU0Z3d1b2Zkbw?oc=5",
@@ -1018,6 +1015,11 @@
       "title": "אורקל מגייסת עד 16 מיליארד דולר לרכישת שבבים | Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUdsWUdFS294cnRnYno1UkFrc0xqQTJpbzhNWlRWaUs2bmdiSjhEVDc4QVVNcXFwMGtRVFRPOGEyVFZIRW5mTUVqR0FMWHM0T0c1MFJVcVVzWS1RM1lHaUZpRDRkRzJRa1VfNVBVX2tHMG8yT0lNbmdMeVJPbHJISnFfdmFNVlZoeWQ2WDV6M013b3BhV28wZmVR?oc=5",
       "sent_at": "2026-12-30T05:06:14.663216+00:00"
+    },
+    {
+      "title": "פריצה לגוגל: קוד מודלי הבינה המלאכותית Gemini נגנב | Google System Breached by Hacker Who Stole Gemini AI Model Code",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZE5maU0ySG1yaDJUTlM5YWpINlM2Nk5JYzlxaEQwWnQ0bUY0RGcyeEJxbGZGZkNhdXQtTEROei1XUVpnaWxxYXRHdmVRU3RoaXBVQy1DT21zVjVmMElrc3NhTWVPYlBRQVlEazVzN3huQUFyOGotTDFuVXIzMnlwOVpxcWtUbGEzQmFUQW9JU183SU5iQ1lKRXdYcGI0ODlyYURjcS1RQ3FMVGw1M0ZRWWhEeHE?oc=5",
+      "sent_at": "2026-12-30T05:53:08.322912+00:00"
     }
   ]
 }
