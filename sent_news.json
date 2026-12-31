@@ -1021,14 +1021,10 @@
     "b6864aeb39a2",
     "ed669dbd8f17",
     "9edb0ff00af1",
-    "328f320adf41"
+    "328f320adf41",
+    "9116f72f6fff"
   ],
   "sent_headlines": [
-    {
-      "title": "הפדרל ריזרב עשוי להעלות ריבית בינואר לראשונה זה 21 שנה | The Fed Is Poised for Its First January Rate Hike in 21 Years",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTXNsZTF5ZEZ2QVZrb05ZaGhLY2dFdVZTdVg3OUtzNXpsMUVyeXJacGxZdVJmZ1NRX3B2ZXVoYnVRdUduazlkN1paU3doNzdBVkZ5NmJCRk1mZ3RYQkMyd1NObjB2eS1mSmJPOHp5NGdmS2E3WXdPdWlnUmhNUHpoUGhMcjVkalVwSlRTZg?oc=5",
-      "sent_at": "2026-12-23T17:52:41.973822+00:00"
-    },
     {
       "title": "ארה״ב וסין האריכו את שביתת הנשק המסחרית בשש חודשים | Bessent and Greer announce six-month extension of U.S.-China trade truce",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUjRtUk1sNm1rSnM0MGlKVWR4RXJsRWZuOEx5bDVmRWoxU05ISlM1bHZZTnZfQUhkY3hqbjBTbmtaMXRXSEVNTmU3WUdCbUwyODdHeGg5TUV4MGpiOUx3M3d3ZjcyaHBHaF8wRThxVUk5NEJycnNOMTVtZHB0MDkwNXRrZUxmM01GQW9TelRQVXRxN2o5SHRlM19fR2VfcWJLR0N2cFViZ3pKQUQtdGZBdFdkUGo?oc=5",
@@ -1173,6 +1169,11 @@
       "title": "מחירי הנפט זינקו מעל 4% בעקבות דיווחים על תקיפה אפשרית באיראן | Oil Prices Rise Over 4% as Trump Weighs Iran Strikes",
       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPa3ViQW9LdFV5Y0lRNE9GTVZmbVFtYXJfVnFNUVFpQTZNaFQzMEVFcXVCM1hjN21kc21Pa05DSkpYUzlNbTU0ZlNuOHBURVdFd3J6VUlybW51aTl0blgyUnhwcHNtZWF4NUxVbVk4b29ZRnVWTmpNRUNQNHVBejNFR0tPM05ndFNydE05b0djQ3k2Rk5VUUhQRk54OVFrOHhyUkE?oc=5",
       "sent_at": "2026-12-31T08:24:02.722513+00:00"
+    },
+    {
+      "title": "מחירי הנפט מזנקים בעקבות דיווחים על תקיפות אפשריות באיראן | Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
+      "sent_at": "2026-12-31T14:22:40.551185+00:00"
     }
   ]
 }
