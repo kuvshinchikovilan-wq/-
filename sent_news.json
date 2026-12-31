@@ -946,19 +946,31 @@
     "e358910a84c8",
     "783de3db4300",
     "25323558cc96",
-    "4019f4352469"
+    "4019f4352469",
+    "6c49df805730",
+    "0eacbf90da59",
+    "7950625e993a",
+    "29ed7a9a0525",
+    "6c1e84465bbf",
+    "4d9598bd3748",
+    "fb24acb42c04",
+    "4ad85c0ba0d7",
+    "e86e5ade5956",
+    "8e83e4595b8f",
+    "3dbad6335797",
+    "7bfbb6d41901",
+    "9e5dee50a5da",
+    "eb455515abe7",
+    "0da4c8f51ddc",
+    "6fe91746454b",
+    "d4b37219e5d4",
+    "7d5434109b84",
+    "d1bf3c95ffcc",
+    "ccf2be198627",
+    "73432f37599b",
+    "aaaf5161089b"
   ],
   "sent_headlines": [
-    {
-      "title": "דיווח: SpaceX תרכוש שבבים של אנבידיה ב-250 מיליארד דולר ב-2027 | SpaceX to buy $250 billion in Nvidia chips in 2027: Report",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQXpNSDEwWnpaOUhqVngxbGJiQkN6Y3FQT1lJcjNJaGZSeERtUVJqUlBTSTA1X0RXa2xVUlJQM1ZVb0EyRFF3bHdYT3pFUFBQNnk0ZEkyelZUb3dXM2FRZmtHUElPbV8yUm1CV1dKSzNKbDFiWE0yc1ItVVA5bXR3QlZhclNyaU5hanZtYkUxTkZkYk9ic09QU05LN3h6VjU3?oc=5",
-      "sent_at": "2026-12-23T11:51:15.538814+00:00"
-    },
-    {
-      "title": "מדד האינפלציה המועדף על הפד נותר גבוה בנובמבר | Fed's favored inflation gauge remained elevated in November",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBFNF93bUNleVRYYTJIeE1uS21nXzJXUUxBNXVjUldlNWtwa2VMSUd3TzJsUU4yb2VLbHB5Smw4ZHM2a3FlNUJ1a2VsT0dKMmV1MW5fX0FmMTd2dHBuQm9CUk1BalI4Ymt2M2N1dVFSZVQzVzBvV2NZQ2dB0gF_QVVfeXFMT2dHUlB1VmxGZm5rcUlCdzVvNjI4Q1NqS25WNVJXdk9UQzZSYURIQXhvY2hIaFNLVkdNVHFVajhrdHFDVFNsWkV1ZFRBNHR1VjRPZWF2VHcwSnNIMGVxRHFrcWFmM0VCR1FDTWJUc0V1YzcyN3VxMGpJazVkS1R4Zw?oc=5",
-      "sent_at": "2026-12-23T13:51:48.478447+00:00"
-    },
     {
       "title": "מניות יצרניות המתכות הנדירות בארה״ב זינקו בעקבות כוונת סין להגביל יצוא | MP Materials, USA Rare Earth Stocks Surge as China Weighs Rare-Earth Export Ban",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVUIwdHRLNm5SZzRYZ2xZX0J5TlZMajNsSzBhWGZUUExpR0U1NEQwT3FQVnhOSll1Q1kzZ0dvdnR2LWJuNllucFJTbmhxS2hfN1RxbndPV0stbmZFWHRlTkVxUU5fQm5HZFdNaVJ1SE5ZQzgxS0JXa1BSeElIeTVzd1FaUHpmQjNob2pHS3N5N25MeDZ1N2Z4dg?oc=5",
@@ -1098,6 +1110,16 @@
       "title": "דאות׳ קרוס במדד S&P 500 | The S&P 500 just flashed a ‘death cross’ for the first time since Trump’s tariff Liberation Day",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUnRQWS1sbHBVWUNaSHVGczdhWkcxNFRRbzZBdXRuX2N4eGpOYTRpX2pCQUFwMnhSTXBxTlZrUjFLci1jWlpmcGhZWVNNYjN0NDZ3QmhpNmRiUDVFSXJ3RjBBZmpiVVE4NlF4MlhfajNfUTkyQ1VmRnF2MHpSbUtuSDF4TWJ1RFJsV1QydQ?oc=5",
       "sent_at": "2026-12-30T20:51:28.830811+00:00"
+    },
+    {
+      "title": "ארה״ב תטיל מכס של 15% על נחושת מעודנת | US to Impose 15% Tariff on Refined Copper Imports Jan. 1",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNM0ZpTWY3V2FZTWFQbVh5LXZJbGloUWcwNjMzV1NQU2gzZWdYS1BwMVVHNXhJTElPelJlQVplN1laT3g4QVZjektMckRMY3Z2QlYxT3BwMkVKRlZ3Q0xjdUZiVHVoakItckZTZE9CYVY2TDdWYzB5dFBjV0dkQVRiYTB3LTRDSFIxblVoaEZ2S1pObjMzNl96bFpiUzU1alBScFJDX1pFLVo1SmtEZ3FB?oc=5",
+      "sent_at": "2026-12-31T05:06:29.532151+00:00"
+    },
+    {
+      "title": "ארה״ב אוסרת על מכירת רכבים סיניים | Trump signs legislation to ban Chinese cars from US market",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PU3NQcWVpbVF0a3E2RkFWZjF2M1hqX1BNYlczRi0wejdwWFhZMEs3cUFVSFBRQmNqSnItbWtMN3l3MDkxNC1rblJTVFZDcVlDTlRRYXhkZFJvV2M?oc=5",
+      "sent_at": "2026-12-31T05:06:31.196690+00:00"
     }
   ]
 }
