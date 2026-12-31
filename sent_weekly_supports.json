@@ -6,7 +6,9 @@
     "BLK",
     "CEG",
     "CVX",
+    "DE",
     "DIA",
+    "GOOGL",
     "IGV",
     "IWM",
     "JPM",
@@ -18,9 +20,11 @@
     "SPY",
     "TSLA",
     "TXN",
+    "URI",
     "VRTX",
     "VST",
     "XLE",
+    "XLF",
     "XLI",
     "XOM"
   ]
