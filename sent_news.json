@@ -977,14 +977,12 @@
     "574b36907b4e",
     "c46ca0d8cefc",
     "71a1df602cce",
-    "b8e02b647190"
+    "b8e02b647190",
+    "22d8f4f93039",
+    "d5b5877ce91e",
+    "12b7002fa12d"
   ],
   "sent_headlines": [
-    {
-      "title": "מניות יצרניות המתכות הנדירות בארה״ב זינקו בעקבות כוונת סין להגביל יצוא | MP Materials, USA Rare Earth Stocks Surge as China Weighs Rare-Earth Export Ban",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVUIwdHRLNm5SZzRYZ2xZX0J5TlZMajNsSzBhWGZUUExpR0U1NEQwT3FQVnhOSll1Q1kzZ0dvdnR2LWJuNllucFJTbmhxS2hfN1RxbndPV0stbmZFWHRlTkVxUU5fQm5HZFdNaVJ1SE5ZQzgxS0JXa1BSeElIeTVzd1FaUHpmQjNob2pHS3N5N25MeDZ1N2Z4dg?oc=5",
-      "sent_at": "2026-12-23T14:38:51.068427+00:00"
-    },
     {
       "title": "מדד האינפלציה המועדף על הפד הפתיע כלפי מעלה ומחזק את הגישה הניצית | High PCE inflation reinforces hawkish Fed stance",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE01aGhjTFVFeGo1dUlOdl8zdjB6Y1BiZUZWT0R5S2VYeUJUNVQyMEIyUVBTV1F0ZjN4MHRaR0RBbUE2UzN2aU5FWTFZaTRKZ3h4c3h0Rm5mMjJyWmNoZnBfLVRTaXBES3o3QkJ0eC1PamE?oc=5",
@@ -1129,6 +1127,11 @@
       "title": "ארה״ב אוסרת על מכירת רכבים סיניים | Trump signs legislation to ban Chinese cars from US market",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PU3NQcWVpbVF0a3E2RkFWZjF2M1hqX1BNYlczRi0wejdwWFhZMEs3cUFVSFBRQmNqSnItbWtMN3l3MDkxNC1rblJTVFZDcVlDTlRRYXhkZFJvV2M?oc=5",
       "sent_at": "2026-12-31T05:06:31.196690+00:00"
+    },
+    {
+      "title": "אג״ח ארה״ב בירידות והנפט מזנק על רקע דיווחים על תקיפה באיראן | US Bonds Drop as Oil Jumps on Report Trump May Strike Iran Again",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZHpJMmZ5V3JwSURPb3EzaEhYa0xsck0xeE5IbUdlTUJ4eUgyZEZQTmVjeTh4YlZSU09pcUMyQVQwRm4yWGE5bHJDb3VsajBONF9lN2V0alRMaFBGbVlwS25zNm1MU2Jud0JQNU1GaXVHY2JiY09FS3NndnNTQnZZeWVxRE9VX29oTG9YWnkwMG1MOHcyWjMyd1B2X2h5THpKQ1dVZkQtZ05FRHVHYXByZ2tKazY0dw?oc=5",
+      "sent_at": "2026-12-31T08:09:01.950191+00:00"
     }
   ]
 }
