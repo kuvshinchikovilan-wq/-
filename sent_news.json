@@ -1042,14 +1042,11 @@
     "d1f2050e6306",
     "601dce914797",
     "a4a12849bdd6",
-    "559a601255ca"
+    "559a601255ca",
+    "01a51fd9af97",
+    "3ec56aacdb96"
   ],
   "sent_headlines": [
-    {
-      "title": "OpenAI שוקלת הנפקה ציבורית על רקע הוצאות ענק מחשוב | OpenAI Wants to Go Public. Its $90 Billion Compute Bill May Force Its Hand",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWF9vaFpRZHNPTDBHWFptRDR0T0hmTDA4V0pGWExxR1lZYmxDbWVJejdvWERxRHhHM0dOeHdhWVc3M1hLV3MyVGdEcHlaaDZJOHBINmFBUFlZTXA4QVJ0RHQyaFctcHVKZVFDSTF0RVdCcmZRcGNjUjAtZXd2c0t6TVVXbEJTWmRlLUs3S1YtLTBnUGtBc2hMWWFyY3NVaWVJRU5B?oc=5",
-      "sent_at": "2026-12-24T05:06:33.180086+00:00"
-    },
     {
       "title": "טראמפ צפוי לחתום בקרוב על חוק הגבלות ייצוא שבבים לסין | Trump to sign chip export controls into law 'soon,' NBC News reports",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
@@ -1194,6 +1191,11 @@
       "title": "OpenAI מכוונת להנפקה ב-2027 | OpenAI targets 2027 IPO as SpaceX, Anthropic set record listings",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE05cTR1ZWRWN3ZfMHBhQnlzVm9SSUVfdWh3M1FSazZnTTV5MlJVcnI4ZjlpSlUtemMya1I4X0VsUldTSlpWc0taWXctX2RDU2xOanh1cXRvcEhpQ00?oc=5",
       "sent_at": "2026-12-31T17:21:11.265773+00:00"
+    },
+    {
+      "title": "סוחרים צופים שלוש העלאות ריבית של הפד עד יוני | Traders expect three Fed rate hikes by June as inflation risks rise",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTFRvOTJDZmJIemJfN0M3OHNkaWNsZmExUklvWUxuRGN2RmNnNmpTVzVjQUVORE54UnNkN0tsZHRoejhkYjdGWnJjT2ZvRFlJZDJ3Z1Y1S1lNS3F1OElTX3Qzc0pmcmttMmF5NHhkand4MHFlR1UxOWwwcXdtbzRqV0ljMVctYlRES2Q2ZEttMnVpdmVWTXBqd2JwalFtN2RuY1JnbXd4cUhZWGpYVFE?oc=5",
+      "sent_at": "2026-12-31T18:38:18.062293+00:00"
     }
   ]
 }
