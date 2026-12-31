@@ -1037,14 +1037,10 @@
     "30798a8db4c6",
     "c674963db01e",
     "ba7f9acfd33b",
-    "c5934b7d35d7"
+    "c5934b7d35d7",
+    "b870ffe007e4"
   ],
   "sent_headlines": [
-    {
-      "title": "ארה״ב וסין האריכו את שביתת הנשק המסחרית בשש חודשים | Bessent and Greer announce six-month extension of U.S.-China trade truce",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUjRtUk1sNm1rSnM0MGlKVWR4RXJsRWZuOEx5bDVmRWoxU05ISlM1bHZZTnZfQUhkY3hqbjBTbmtaMXRXSEVNTmU3WUdCbUwyODdHeGg5TUV4MGpiOUx3M3d3ZjcyaHBHaF8wRThxVUk5NEJycnNOMTVtZHB0MDkwNXRrZUxmM01GQW9TelRQVXRxN2o5SHRlM19fR2VfcWJLR0N2cFViZ3pKQUQtdGZBdFdkUGo?oc=5",
-      "sent_at": "2026-12-23T21:21:30.641617+00:00"
-    },
     {
       "title": "OpenAI שוקלת הנפקה ציבורית על רקע הוצאות ענק מחשוב | OpenAI Wants to Go Public. Its $90 Billion Compute Bill May Force Its Hand",
       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWF9vaFpRZHNPTDBHWFptRDR0T0hmTDA4V0pGWExxR1lZYmxDbWVJejdvWERxRHhHM0dOeHdhWVc3M1hLV3MyVGdEcHlaaDZJOHBINmFBUFlZTXA4QVJ0RHQyaFctcHVKZVFDSTF0RVdCcmZRcGNjUjAtZXd2c0t6TVVXbEJTWmRlLUs3S1YtLTBnUGtBc2hMWWFyY3NVaWVJRU5B?oc=5",
@@ -1189,6 +1185,11 @@
       "title": "מחירי הנפט מזנקים בעקבות דיווחים על תקיפות אפשריות באיראן | Iran warns it is ready for return to war as Trump said to mull resuming strikes",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
       "sent_at": "2026-12-31T14:22:40.551185+00:00"
+    },
+    {
+      "title": "OpenAI מכוונת להנפקה ב-2027 | OpenAI targets 2027 IPO as SpaceX, Anthropic set record listings",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE05cTR1ZWRWN3ZfMHBhQnlzVm9SSUVfdWh3M1FSazZnTTV5MlJVcnI4ZjlpSlUtemMya1I4X0VsUldTSlpWc0taWXctX2RDU2xOanh1cXRvcEhpQ00?oc=5",
+      "sent_at": "2026-12-31T17:21:11.265773+00:00"
     }
   ]
 }
