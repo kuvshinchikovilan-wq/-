@@ -1,31 +1,10 @@
 {
-  "week": "2026-W52",
+  "week": "2027-W00",
   "sent": [
     "ABNB",
-    "AXP",
-    "BLK",
-    "CEG",
-    "CVX",
-    "DE",
-    "DIA",
-    "GOOGL",
-    "IGV",
-    "IWM",
-    "JPM",
-    "MS",
     "MSFT",
-    "QCOM",
-    "QQQ",
     "SNOW",
-    "SPY",
     "TSLA",
-    "TXN",
-    "URI",
-    "VRTX",
-    "VST",
-    "XLE",
-    "XLF",
-    "XLI",
-    "XOM"
+    "TXN"
   ]
 }
