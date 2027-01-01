@@ -4,12 +4,17 @@
     "ABNB",
     "CVX",
     "DE",
+    "IGV",
+    "IWM",
     "JPM",
     "MSFT",
     "SNOW",
+    "SPY",
     "TSLA",
     "TXN",
     "URI",
+    "XLE",
+    "XLF",
     "XOM"
   ]
 }
