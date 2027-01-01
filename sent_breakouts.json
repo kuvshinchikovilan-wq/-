@@ -1,19 +1,13 @@
 {
-  "date": "2026-12-31",
-  "week": "2026-W52",
+  "date": "2027-01-01",
+  "week": "2027-W00",
   "daily": [
     "FCX"
   ],
   "weekly": [
-    "AVGO",
-    "CME",
-    "CSCO",
     "FTNT",
-    "NET",
     "OKTA",
     "PANW",
-    "PLTR",
-    "S",
-    "ZS"
+    "S"
   ]
 }
