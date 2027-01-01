@@ -1051,14 +1051,27 @@
     "b20a5da08ecc",
     "5d2edec1ee7c",
     "174276d4b700",
-    "b9f950716608"
+    "b9f950716608",
+    "1c8aa8fb83dc",
+    "ff6a6e9da4a1",
+    "efc9aa850dc7",
+    "1ed8ca2e6675",
+    "5b9744971ac7",
+    "b46a68c97a34",
+    "73cce3604121",
+    "b751ca3d44b2",
+    "462de16f8d06",
+    "ab87cf9fabe6",
+    "b6188c32c57e",
+    "006f7032f4ae",
+    "7de361e15448",
+    "0722c998292d",
+    "7a0d4f3ec4f9",
+    "a0b9d12b51ee",
+    "0642b0f8510d",
+    "537aa60c0359"
   ],
   "sent_headlines": [
-    {
-      "title": "סופר מיקרו תחת חקירה: חשד להברחת שבבי אנבידיה לסין בהיקף מיליארדים | How Super Micro, Nvidia’s Oldest Ally, Became a Back Door For Chinese Chip Smuggling",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZk1fZXVzanMyQnI0aVVrMEIzTUwtVmE1VWpYVzVXdjBSQzFMd1NRQ0pRb0wyRUJaMlRlV3hneS14d0NEOUIwQTRvV3ZsamJBSTBSY0g1Tl96R0txZWJ0UHQ1akxUU0NIUlc3X1FrYmxTNjcxZzd4RlRkSkN2VmVwTGlfZ2g5cElfbTAw?oc=5",
-      "sent_at": "2026-12-24T20:53:21.986972+00:00"
-    },
     {
       "title": "סין מזהירה מכאוס בשרשראות האספקה אם טראמפ יחתום על חוק השבבים | China warns of global supply chain chaos if Trump implements chip export control bill",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNX0VkUUJIRUJVSThTOGl6XzlqOEs1bloyZTVIWGVOcnNERW5fZXdwNHZiT1hIRDhYSDZEQlg4aXFHVFMyRFBRZnJoSFMzblhRSWxaQ0RXYWZUV2hua3QzTjJWUmhweHVjUmQ5aFdRTl9yNFVfZnBabFljbHZIOWZPOVhRT1BBY2txbnFhWERGdE54eXV6UGtWckg0MUNxMTh3Si1nMkJ6WWNRc29JSVIzUF96VU92YXhTTFBQd1FCWDMxdXAybS0ydmFYU05sY1R6Vk1GX0tRRnM?oc=5",
@@ -1203,6 +1216,11 @@
       "title": "מחירי הנפט מזנקים בעקבות דיווחים על תקיפה אפשרית באיראן | Oil prices jump as President Trump reportedly weighs military strikes on Iran",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JdElocFk5dTVsbVNLeWNrcko1WXZoNkFhWk9udWJXcWg2eVBoa0pwOFV6cVlBOXFhbFFlakxFX0k5VGdKWFBCZlREWWJ0YnNUNHE3MXBkMlFkOVU?oc=5",
       "sent_at": "2026-12-31T19:36:07.988332+00:00"
+    },
+    {
+      "title": "מכסים על רכבים מקנדה עולים ל-35% | Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQM1JQc3pBQjZ4cjVXazd4ZFJfUktsMUhyMHZDMDlwVzdBUXZjdjJpT29OQVZLTnlWZ2pKT1pDQW5UX2N2YVdjZDhqdnBpZVVNRC1HeWZEcEZjSE13U0lJSmdRUzhxRmktXy04Zmx0M3hFa2VFM19hWGhEWHQ2cTZJd2ctRkxwNjB1Y1VlQ19MZkNHRHg4Y3c?oc=5",
+      "sent_at": "2027-01-01T05:06:10.316184+00:00"
     }
   ]
 }
