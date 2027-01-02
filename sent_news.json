@@ -1123,14 +1123,18 @@
     "9f9c51f0200d",
     "716a4d24b7a0",
     "bb87da6cfe18",
-    "2da086b01eac"
+    "2da086b01eac",
+    "026372c5e4d1",
+    "ffb57d4478f5",
+    "190f2f61e2cc",
+    "3341946478b8",
+    "225b727cf736",
+    "2194e5375610",
+    "64a890c566d5",
+    "f0489f826727",
+    "2bac37d0d935"
   ],
   "sent_headlines": [
-    {
-      "title": "פריצת ענק של האקרים צפון קוריאנים לבאיינס | North Korean hackers breached two Binance executives' computers before separate group stole $6.3 billion: WSJ",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQRVFUQ0lhaTgySzQzX2lva3ZrcFhsWTJMV0d5SWstQnNsejdwOGt6eVE3TXZ6aXY4eUt1aXNlR2NRSjVidXlhN052Q2VKVGxtS085THZ0OWowazV1eFdXbGZHTHZiamlqY2lUWk5VLUlxbUE1VDVKbEhJZldHRmZISk1JaTlzQ2V1RXVJd1NJVEliT0JsSDJOd1BaSTdKS1UzRGhEZ3RLVDJaTUdTeGI1d0R2WHRCVDJVMU02Y1NxbzFadnpzX2NOd2dvamV4dFdfWkFYd2RDa2UwX05FVlY2M0tlWlhZZ3J2dGpDajd2dlFnTlk3c0RZ?oc=5",
-      "sent_at": "2026-12-27T05:38:49.526866+00:00"
-    },
     {
       "title": "אזהרה מהבית הלבן: חוק השבבים יחריף את הסיכון לתקיפה בטייוואן | Exclusive: White House warns chip bill makes Chinese attack on Taiwan \"inevitable\"",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJR2pDNEdLOGNzbnRBSEpuQUlDcll0Um1STGxaMnpkemZUazJOWXdScER2bzl2WHBPMmZtQlJQS3JyQlVfMWozMmhjWEdxRjJxdm1JWmpLVjQ5eTkxVnczNGlkOHAzYWcwUUM1bw?oc=5",
@@ -1275,6 +1279,11 @@
       "title": "מגבלות השבבים האמריקאיות על סין בדרך להפוך לחוק | US chip curbs on China set to become law, risking renewed trade tensions",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUGkxZzlfdE9kQkx0d01taGduM05ZVU9vS1M3QkloeldPVGVUNmNPMjd5VTR1LVd4ZVFUS2NtajFENnV6YXFUcXdYT1FFV000bmFiRGx1MlJJRFZFc3FJejg4SHRpdjhiVmxkVGtqcUpGUkNERlExSlNfcDFaVmlJZU92Y3JyUWpiTTZtODlVRW9Ed1RFQy1VUjFzanEtZnpPYXBIWWE3dEpZSmJ5VGtKN3NjczJPVFhQMEE?oc=5",
       "sent_at": "2027-01-01T14:53:24.979051+00:00"
+    },
+    {
+      "title": "ארה״ב וישראל פתחו במתקפה אווירית נרחבת באיראן | US, Israel launch airstrikes against Iran in major escalation of conflict",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+      "sent_at": "2027-01-02T05:22:08.018273+00:00"
     }
   ]
 }
