@@ -1137,14 +1137,10 @@
     "40456ccc4aae",
     "4b6160168f30",
     "1de51dbbebfa",
-    "9603234c1e55"
+    "9603234c1e55",
+    "e304ea932147"
   ],
   "sent_headlines": [
-    {
-      "title": "אזהרה מהבית הלבן: חוק השבבים יחריף את הסיכון לתקיפה בטייוואן | Exclusive: White House warns chip bill makes Chinese attack on Taiwan \"inevitable\"",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJR2pDNEdLOGNzbnRBSEpuQUlDcll0Um1STGxaMnpkemZUazJOWXdScER2bzl2WHBPMmZtQlJQS3JyQlVfMWozMmhjWEdxRjJxdm1JWmpLVjQ5eTkxVnczNGlkOHAzYWcwUUM1bw?oc=5",
-      "sent_at": "2026-12-27T18:53:13.187404+00:00"
-    },
     {
       "title": "טראמפ לא יחתום על חוק הגבלות שבבי הבינה המלאכותית | Trump says he will not sign bill that puts tight limits on AI chip exports",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWUzdCd2ZGSlhhOUhpOFB2ZGNTWnlEWmwtalZUcEdVU0xlb0xoT2NFcVR1Uy1wUEZuUHBVX1lldDFvdUFtbl9LX01SRUtHWnItVXhmNEV3Qnhjd2s?oc=5",
@@ -1289,6 +1285,11 @@
       "title": "ארה״ב וישראל פתחו במתקפה אווירית נרחבת באיראן | US, Israel launch airstrikes against Iran in major escalation of conflict",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
       "sent_at": "2027-01-02T05:22:08.018273+00:00"
+    },
+    {
+      "title": "התקיפות באיראן משבשות את התעופה והנפט במזרח התיכון | Developing | China condemns US-Israel strikes on Iran as Middle East air and oil traffic stall",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQTEzYUwzQnlLNTdCMkxPSmhLYmVBTVI2NDFackpvbENHWnNQTVhsTkxNZ0locVNQVHFpMGs3Y3ExXy1SbUVLMVZKSzVZS0lGTkFTYjZCNFJ4LTdfemJkQWk4SU5KWXFmUGI3bzQzMUVtS3JYdURYUk82SlV1b0xwZ1laNUJaVEJwOTBIWmtWRzBXZmo1VWpaTktVdWVwOFNOYWRuMUluSG4yZ19XYk41Zm9LTWzSAbQBQVVfeXFMT3g2OUtjWWVNX3laSXowZHRrV0JRWkE4ZjV6Q0t3cUU0bC1JYUpMTkc1QjJWcmRLVkRxcnFZNEx3SXN2UFZoa3g4WEMyWGpteF92TjRvVjNNbkR1QlJJczN4SUJYQzhxQTFWT3ZFRVpiM2RucS1mU1JVTzFfVTZFMDV5eUpRUUtqNm9hODh5emZRVGk0cXdCaGR5UWRiY3QzMndOMXNPMHdYRVQ1WnlKb3FVM1FI?oc=5",
+      "sent_at": "2027-01-02T10:06:04.602228+00:00"
     }
   ]
 }
